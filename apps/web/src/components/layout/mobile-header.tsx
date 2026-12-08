@@ -13,12 +13,15 @@ import { ChevronDown, ChevronRight, Search } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import LanguageSwitcher from "./language-switcher";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function MobileHeader({
   toggleMenu,
 }: {
   toggleMenu: () => void;
 }) {
+  const { t, tEntry } = useTranslations();
   const hasChildren = (item: any) => {
     return item.items && item.items.length > 0;
   };
@@ -33,6 +36,7 @@ export default function MobileHeader({
 
   return (
     <div className="py-2 flex flex-col justify-between gap-6 px-1 sm:px-2 w-full">
+      <LanguageSwitcher variant="mobile" />
       <nav className="flex flex-col space-y-1">
         {navigationData.map((item: NavigationItem, index) => {
           if (hasChildren(item)) {
@@ -57,7 +61,7 @@ export default function MobileHeader({
                       })
                     }
                   >
-                    {item.title}
+                    {tEntry("nav", item.title, item.title)}
                     <ChevronDown className="h-4 w-4 text-gray-500" />
                   </CollapsibleTrigger>
                   <CollapsibleContent className="">
@@ -79,7 +83,7 @@ export default function MobileHeader({
                                   })
                                 }
                               >
-                                {subItem.title}
+                                {tEntry("nav", subItem.title, subItem.title)}
                                 <ChevronRight className="h-4 w-4 text-gray-500" />
                               </CollapsibleTrigger>
                               <CollapsibleContent className="">
@@ -99,7 +103,11 @@ export default function MobileHeader({
                                           });
                                         }}
                                       >
-                                        {thirdItem.title}
+                                        {tEntry(
+                                          "nav",
+                                          thirdItem.title,
+                                          thirdItem.title
+                                        )}
                                       </Link>
                                     )
                                   )}
@@ -122,7 +130,7 @@ export default function MobileHeader({
                                 });
                               }}
                             >
-                              {subItem.title}
+                              {tEntry("nav", subItem.title, subItem.title)}
                             </Link>
                           );
                         }
@@ -153,7 +161,7 @@ export default function MobileHeader({
                     });
                   }}
                 >
-                  {item.title}
+                  {tEntry("nav", item.title, item.title)}
                 </Link>
               </motion.div>
             );
@@ -170,7 +178,9 @@ export default function MobileHeader({
       >
         <div className="flex items-center">
           <Search size={16} className="mr-3 text-gray-500" />
-          <span>What are you looking for?</span>
+          <span>
+            {t("header.mobileSearchPrompt", "What are you looking for?")}
+          </span>
         </div>
         <span className="text-[11px] font-mono bg-white px-2 py-0.5 rounded border border-gray-200 text-gray-400">
           Search
@@ -196,7 +206,7 @@ export default function MobileHeader({
             }}
             className="p-2.5 rounded-lg bg-gray-50 hover:bg-[#CCE70B]/20 text-primary border border-gray-100 flex items-center justify-between"
           >
-            <span>Samarth Portal</span>
+            <span>{t("header.samarthPortal", "Samarth Portal")}</span>
             <span className="text-[10px] text-gray-400">↗</span>
           </Link>
           <Link
@@ -258,7 +268,7 @@ export default function MobileHeader({
             }}
             className="col-span-2 p-2.5 rounded-lg bg-gray-50 hover:bg-[#CCE70B]/20 text-primary border border-gray-100 flex items-center justify-between"
           >
-            <span>Students Fee Portal</span>
+            <span>{t("header.studentsFeePortal", "Students Fee Portal")}</span>
             <span className="text-[10px] text-gray-400">↗</span>
           </Link>
         </div>

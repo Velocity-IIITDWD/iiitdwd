@@ -8,7 +8,10 @@ import bTechECEProgramData from "@/data/academics/ece-data";
 import Link from "next/link";
 import { useState } from "react";
 import MainContent from "./main-content";
+import { useTranslations } from "@/i18n/language-provider";
+
 export default function Page() {
+  const { t } = useTranslations("academics");
   const [selectedDepartment, setSelectedDepartment] = useState<string>("cse");
 
   const departments = {
@@ -25,12 +28,14 @@ export default function Page() {
     <div className="flex max-md:flex-col left-0 right-0 w-[87.5vw] max-w-[1680px] mx-auto py-10 md:py-20">
       {/* Left sidebar */}
       <div className="w-full md:w-64 max-md:border-b md:border-r border-gray-200">
-        <h2 className="text-title-1 font-semibold mb-6">Academic Programs</h2>
+        <h2 className="text-title-1 font-semibold mb-6">
+          {t("academicPrograms", "Academic Programs")}
+        </h2>
 
         <div className="space-y-6">
           <div>
             <h3 className="text-title-2 font-medium text-gray-700 mb-3">
-              Departments
+              {t("departments", "Departments")}
             </h3>
             <ul className="text-body">
               <li>
@@ -41,7 +46,7 @@ export default function Page() {
                     "bg-secondary/80 border-l-main font-medium"
                   }`}
                 >
-                  Computer Science and Engineering
+                  {t("deptCse", "Computer Science and Engineering")}
                 </button>
               </li>
               <li>
@@ -52,7 +57,7 @@ export default function Page() {
                     "bg-secondary/80 border-l-main font-medium"
                   }`}
                 >
-                  Electronics and Communication Engineering
+                  {t("deptEce", "Electronics and Communication Engineering")}
                 </button>
               </li>
               <li>
@@ -63,7 +68,7 @@ export default function Page() {
                     "bg-secondary/80 border-l-main font-medium"
                   }`}
                 >
-                  Data Science and Artificial Intelligence
+                  {t("deptDsai", "Data Science and Artificial Intelligence")}
                 </button>
               </li>
               <li>
@@ -74,7 +79,7 @@ export default function Page() {
                     "bg-secondary/80 border-l-main font-medium"
                   }`}
                 >
-                  Department of Arts, Science, and Design
+                  {t("deptAsd", "Department of Arts, Science, and Design")}
                 </button>
               </li>
             </ul>
@@ -82,7 +87,7 @@ export default function Page() {
 
           <div>
             <h3 className="text-title-2 font-medium text-gray-700 mb-3">
-              Resources
+              {t("resources", "Resources")}
             </h3>
             <ul className="space-y-2 text-body">
               <li>

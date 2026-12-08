@@ -54,9 +54,7 @@ const cards = [
 
 export default function AchievementBanner() {
   return (
-    <section 
-      className="w-full bg-slate-50 border-y border-gray-200 py-8 sm:py-12 md:py-16 antialiased font-grotesk"
-    >
+    <section className="w-full bg-slate-50 border-y border-gray-200 py-8 sm:py-12 md:py-16 antialiased font-grotesk">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8">
         {/* Section Header */}
         <div className="mb-6 sm:mb-8 text-center flex flex-col items-center">
@@ -65,13 +63,14 @@ export default function AchievementBanner() {
           </h2>
           <div className="h-1 w-16 sm:w-20 bg-main mb-3 sm:mb-4 rounded-full" />
           <p className="text-gray-600 text-sm sm:text-base md:text-lg max-w-2xl font-medium">
-            Highlighting the exceptional technical accomplishments of our students on a national and global stage.
+            Highlighting the exceptional technical accomplishments of our
+            students on a national and global stage.
           </p>
         </div>
 
         {/* Cards Grid - Horizontal Layout to Save Vertical Space */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-8">
-          {cards.map((card) => (
+          {cards.map(card => (
             <div
               key={card.id}
               className="bg-white rounded-xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07)] hover:shadow-[0_8px_25px_-5px_rgba(0,0,0,0.15)] transition-shadow duration-300 border border-gray-200 flex flex-col sm:flex-row overflow-hidden group"
@@ -107,13 +106,13 @@ export default function AchievementBanner() {
                   <p className="text-xs sm:text-sm font-semibold text-main mb-3 sm:mb-4">
                     {card.subtitle}
                   </p>
-                  
+
                   <p className="text-gray-600 text-xs sm:text-sm md:text-base leading-relaxed mb-4 sm:mb-5 font-medium">
                     {card.description}
                   </p>
 
                   <div className="space-y-1.5 sm:space-y-2 mb-4 sm:mb-5">
-                    {card.highlights.map((h) => (
+                    {card.highlights.map(h => (
                       <div key={h} className="flex items-start gap-2">
                         <IconCircleCheck
                           size={16}
@@ -128,7 +127,10 @@ export default function AchievementBanner() {
 
                   {card.teamLine && (
                     <div className="flex items-start gap-2 pt-3 border-t border-gray-100 mb-4">
-                      <IconUsers size={16} className="text-gray-400 shrink-0 mt-0.5" />
+                      <IconUsers
+                        size={16}
+                        className="text-gray-400 shrink-0 mt-0.5"
+                      />
                       <p className="text-gray-500 text-[11px] sm:text-xs font-semibold leading-relaxed">
                         {card.teamLine}
                       </p>

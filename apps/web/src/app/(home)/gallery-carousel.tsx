@@ -14,7 +14,7 @@ export default function GalleryCarousel({
   if (images.length === 0) return null;
 
   return (
-    <section className="w-full py-6 sm:py-10 md:py-14 bg-[#f8fafc] overflow-hidden">
+    <section className="w-full pt-0 pb-6 sm:pb-10 md:pb-14 bg-[#f8fafc] overflow-hidden">
       <div className="relative flex overflow-hidden">
         {/* Infinite Scrolling Container */}
         <motion.div

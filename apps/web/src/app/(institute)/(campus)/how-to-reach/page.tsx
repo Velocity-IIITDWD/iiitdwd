@@ -1,3 +1,5 @@
+"use client";
+
 // pages/how-to-reach.js
 import {
   Card,
@@ -8,19 +10,23 @@ import {
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Bus, Car, MapPin, Plane, Train } from "lucide-react";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function HowToReach() {
+  const { t } = useTranslations("campus");
   return (
     <div className="w-[87.5vw] max-w-[1680px] mx-auto py-8">
       <div className="space-y-6">
         {/* Page Header */}
         <div className="text-center space-y-2 mb-8">
           <h1 className="text-large-title font-bold tracking-tight">
-            How to Reach IIIT Dharwad
+            {t("howToReachTitle", "How to Reach IIIT Dharwad")}
           </h1>
           <p className="text-gray-500 max-w-2xl text-title-2 mx-auto">
-            Find directions to reach Indian Institute of Information Technology,
-            Dharwad from various locations
+            {t(
+              "howToReachSubtitle",
+              "Find directions to reach Indian Institute of Information Technology, Dharwad from various locations"
+            )}
           </p>
         </div>
 
@@ -29,18 +35,20 @@ export default function HowToReach() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <MapPin className="h-5 w-5 text-primary" />
-              Campus Location
+              {t("campusLocation", "Campus Location")}
             </CardTitle>
             <CardDescription>
-              IIIT Dharwad is located in North Karnataka, approximately 430 km
-              from Bangalore.
+              {t(
+                "campusLocationDesc",
+                "IIIT Dharwad is located in North Karnataka, approximately 430 km from Bangalore."
+              )}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid md:grid-cols-2 text-title-3 font-normal gap-6">
               <div>
                 <h3 className="font-medium text-main text-title-2 mb-2">
-                  Address
+                  {t("addressHeading", "Address")}
                 </h3>
                 <p className="text-gray-700 dark:text-gray-300">
                   Indian Institute of Information Technology Dharwad,
@@ -49,7 +57,7 @@ export default function HowToReach() {
                 </p>
                 <div className="mt-4">
                   <h3 className="font-medium text-title-2 text-main mb-2">
-                    Contact
+                    {t("contactHeading", "Contact")}
                   </h3>
                   <p className="text-gray-700 dark:text-gray-300">
                     Phone: +91-836-2250879
@@ -76,16 +84,16 @@ export default function HowToReach() {
         <Tabs defaultValue="air" className="w-full">
           <TabsList className="grid grid-cols-2 md:grid-cols-4 mb-6 h-fit gap-2">
             <TabsTrigger value="air" className="flex items-center gap-1">
-              <Plane className="h-4 w-4" /> By Air
+              <Plane className="h-4 w-4" /> {t("byAir", "By Air")}
             </TabsTrigger>
             <TabsTrigger value="rail" className="flex items-center gap-1">
-              <Train className="h-4 w-4" /> By Rail
+              <Train className="h-4 w-4" /> {t("byRail", "By Rail")}
             </TabsTrigger>
             <TabsTrigger value="road" className="flex items-center gap-1">
-              <Bus className="h-4 w-4" /> By Bus
+              <Bus className="h-4 w-4" /> {t("byBus", "By Bus")}
             </TabsTrigger>
             <TabsTrigger value="car" className="flex items-center gap-1">
-              <Car className="h-4 w-4" /> By Car
+              <Car className="h-4 w-4" /> {t("byCar", "By Car")}
             </TabsTrigger>
           </TabsList>
 

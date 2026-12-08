@@ -168,7 +168,9 @@ export default function PlacementStatistics() {
         label: "2026",
         data: [
           placementData["2026"].companies,
-          placementData["2026"].offers === "-" ? 0 : placementData["2026"].offers,
+          placementData["2026"].offers === "-"
+            ? 0
+            : placementData["2026"].offers,
           placementData["2026"].highestCTC,
           placementData["2026"].placementPercentage,
         ],
@@ -228,8 +230,12 @@ export default function PlacementStatistics() {
   return (
     <div id="placement-statistics" className="w-full mt-12 mb-20">
       <div className="flex flex-col mb-8">
-        <h2 className="text-3xl font-bold text-gray-900 tracking-tight">Placement Statistics</h2>
-        <p className="text-gray-500 mt-2">Comprehensive data on campus recruitment and student placements.</p>
+        <h2 className="text-3xl font-bold text-gray-900 tracking-tight">
+          Placement Statistics
+        </h2>
+        <p className="text-gray-500 mt-2">
+          Comprehensive data on campus recruitment and student placements.
+        </p>
       </div>
 
       {/* Tabs */}
@@ -266,7 +272,9 @@ export default function PlacementStatistics() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
               <div className="flex items-center justify-between mb-4">
-                <p className="text-sm font-medium text-gray-500">Companies Visited</p>
+                <p className="text-sm font-medium text-gray-500">
+                  Companies Visited
+                </p>
                 <Building className="h-5 w-5 text-gray-400" />
               </div>
               <p className="text-3xl font-bold text-gray-900">
@@ -276,7 +284,9 @@ export default function PlacementStatistics() {
 
             <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
               <div className="flex items-center justify-between mb-4">
-                <p className="text-sm font-medium text-gray-500">Total Offers</p>
+                <p className="text-sm font-medium text-gray-500">
+                  Total Offers
+                </p>
                 <Briefcase className="h-5 w-5 text-gray-400" />
               </div>
               <p className="text-3xl font-bold text-gray-900">
@@ -290,7 +300,8 @@ export default function PlacementStatistics() {
                 <IconCurrencyRupee className="h-5 w-5 text-gray-400" />
               </div>
               <p className="text-3xl font-bold text-gray-900">
-                {placementData[activeTab as Year].highestCTC} <span className="text-lg font-medium text-gray-500">LPA</span>
+                {placementData[activeTab as Year].highestCTC}{" "}
+                <span className="text-lg font-medium text-gray-500">LPA</span>
               </p>
             </div>
 
@@ -309,28 +320,41 @@ export default function PlacementStatistics() {
             {/* Compensation Details */}
             <div className="lg:col-span-1 bg-white rounded-xl border border-gray-200 p-6 shadow-sm flex flex-col justify-between">
               <div>
-                <h3 className="text-base font-semibold text-gray-900 mb-6">Compensation Details</h3>
+                <h3 className="text-base font-semibold text-gray-900 mb-6">
+                  Compensation Details
+                </h3>
                 <div className="space-y-6">
                   <div>
-                    <p className="text-sm font-medium text-gray-500 mb-1">Average CTC</p>
+                    <p className="text-sm font-medium text-gray-500 mb-1">
+                      Average CTC
+                    </p>
                     <p className="text-2xl font-bold text-gray-900">
-                      {placementData[activeTab as Year].averageCTC} <span className="text-base font-medium text-gray-500">LPA</span>
+                      {placementData[activeTab as Year].averageCTC}{" "}
+                      <span className="text-base font-medium text-gray-500">
+                        LPA
+                      </span>
                     </p>
                   </div>
                   <div className="h-px bg-gray-100 w-full" />
                   <div>
-                    <p className="text-sm font-medium text-gray-500 mb-1">Median CTC</p>
+                    <p className="text-sm font-medium text-gray-500 mb-1">
+                      Median CTC
+                    </p>
                     <p className="text-2xl font-bold text-gray-900">
-                      {placementData[activeTab as Year].medianCTC} <span className="text-base font-medium text-gray-500">LPA</span>
+                      {placementData[activeTab as Year].medianCTC}{" "}
+                      <span className="text-base font-medium text-gray-500">
+                        LPA
+                      </span>
                     </p>
                   </div>
                 </div>
               </div>
-              
+
               {activeTab === "2026" && (
                 <div className="mt-8 bg-blue-50 border border-blue-100 rounded-lg p-4">
                   <p className="text-xs font-medium text-blue-800">
-                    * Statistics for 2026 are based on the latest available data.
+                    * Statistics for 2026 are based on the latest available
+                    data.
                   </p>
                 </div>
               )}
@@ -367,7 +391,9 @@ export default function PlacementStatistics() {
           </div>
 
           <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
-            <h3 className="text-base font-semibold text-gray-900 mb-6">CTC Comparison (LPA)</h3>
+            <h3 className="text-base font-semibold text-gray-900 mb-6">
+              CTC Comparison (LPA)
+            </h3>
             <div className="h-[300px] w-full">
               <Bar
                 options={{

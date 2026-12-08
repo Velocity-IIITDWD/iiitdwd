@@ -9,7 +9,8 @@
     "postbuild": "next-sitemap --config next-sitemap.config.cjs && node postbuild.js",
     "start": "next start",
     "lint": "next lint",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "check-i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^15.3.1",

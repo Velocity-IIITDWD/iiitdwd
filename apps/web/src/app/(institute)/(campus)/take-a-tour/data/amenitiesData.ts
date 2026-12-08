@@ -91,9 +91,7 @@ export const blocksData: BlockData[] = [
       "Silent study zones and reading halls",
       "Extended operating hours during examinations",
     ],
-    images: [
-      "https://assets.iiitdwd.ac.in/images/Library.jpg",
-    ],
+    images: ["https://assets.iiitdwd.ac.in/images/Library.jpg"],
   },
   {
     id: "b-block",
@@ -155,7 +153,7 @@ export const blocksData: BlockData[] = [
     ],
     images: [
       "https://assets.iiitdwd.ac.in/images/H_Block.webp",
-      "https://assets.iiitdwd.ac.in/images/H_Block1.jpg"
+      "https://assets.iiitdwd.ac.in/images/H_Block1.jpg",
     ],
   },
 ];

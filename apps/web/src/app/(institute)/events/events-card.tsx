@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { CalendarIcon, MapPinIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import LocalizedDate from "@/components/localized-date";
 
 interface EventCardProps {
   event: {
@@ -30,18 +31,11 @@ interface EventCardProps {
 }
 
 const EventCard = ({ event }: EventCardProps) => {
-  const formatDate = (dateString: string) => {
-    // Handle DD-MM-YYYY format
-    if (dateString.match(/^\d{2}-\d{2}-\d{4}$/)) {
-      const [day, month, year] = dateString.split("-");
-      const date = new Date(`${year}-${month}-${day}`);
-
-      return date.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      });
-    }
+  // Dates arrive as DD-MM-YYYY; anything else is not rendered.
+  const toIsoDate = (dateString: string) => {
+    if (!/^\d{2}-\d{2}-\d{4}$/.test(dateString)) return null;
+    const [day, month, year] = dateString.split("-");
+    return `${year}-${month}-${day}`;
   };
 
   return (
@@ -72,7 +66,12 @@ const EventCard = ({ event }: EventCardProps) => {
         <div>
           <div className="flex text-body font-medium text-gray-500 mb-1">
             <CalendarIcon className="mr-2 flex-none" size={16} />
-            <span>{formatDate(event.details.startDate)}</span>
+            <span>
+              <LocalizedDate
+                date={toIsoDate(event.details.startDate)}
+                options={{ month: "short", day: "numeric", year: "numeric" }}
+              />
+            </span>
           </div>
 
           <div className="flex text-body font-medium text-gray-500">

@@ -4,12 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import HeroSection from "./hero-section";
 import JourneySection from "./journey-section";
-import ScrollingNoticeBanner from "@/components/layout/scrolling-notice-banner";
 
 export default function Page() {
   return (
     <main>
-      <ScrollingNoticeBanner />
       <div className="w-full relative max-md:min-h-[calc(100dvh-6rem)] max-md:h-full h-[calc(100dvh-6rem)] py-16 flex">
         <Image
           className="h-full w-full object-cover absolute top-0 left-0"

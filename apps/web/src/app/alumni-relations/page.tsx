@@ -1,7 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function AlumniPage(): JSX.Element {
+  const { t } = useTranslations("alumni");
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
@@ -9,11 +13,13 @@ export default function AlumniPage(): JSX.Element {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Alumni Network
+              {t("title", "Alumni Network")}
             </h1>
             <p className="text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto">
-              Connecting alumni, fostering bonds, and shaping the future
-              together
+              {t(
+                "subtitle",
+                "Connecting alumni, fostering bonds, and shaping the future together"
+              )}
             </p>
           </div>
         </div>
@@ -27,19 +33,27 @@ export default function AlumniPage(): JSX.Element {
               <div className="text-4xl font-bold text-primary mb-2">
                 10,000+
               </div>
-              <div className="text-gray-600">Alumni Worldwide</div>
+              <div className="text-gray-600">
+                {t("statWorldwide", "Alumni Worldwide")}
+              </div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-primary mb-2">50+</div>
-              <div className="text-gray-600">Countries</div>
+              <div className="text-gray-600">
+                {t("statCountries", "Countries")}
+              </div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-primary mb-2">100+</div>
-              <div className="text-gray-600">Fortune 500 Companies</div>
+              <div className="text-gray-600">
+                {t("statCompanies", "Fortune 500 Companies")}
+              </div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-primary mb-2">500+</div>
-              <div className="text-gray-600">Startups Founded</div>
+              <div className="text-gray-600">
+                {t("statStartups", "Startups Founded")}
+              </div>
             </div>
           </div>
         </div>

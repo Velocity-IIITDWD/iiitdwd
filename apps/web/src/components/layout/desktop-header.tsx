@@ -16,6 +16,7 @@ import { Command, Search } from "lucide-react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "@/i18n/language-provider";
 
 interface NavigationSection {
   sectionTitle: string;
@@ -23,6 +24,7 @@ interface NavigationSection {
 }
 
 export default function DesktopHeader(): JSX.Element {
+  const { t, tEntry } = useTranslations();
   const { query } = useKBar();
   const [openMenu, setOpenMenu] = useState<string>("");
   const [isMacOS, setIsMacOS] = useState(false);
@@ -76,7 +78,7 @@ export default function DesktopHeader(): JSX.Element {
               onMouseEnter={() => handleMouseEnter(parentMenuTitle)}
               onMouseLeave={() => handleMouseLeave(parentMenuTitle)}
             >
-              {item.title}
+              {tEntry("nav", item.title, item.title)}
             </MenubarSubTrigger>
             <MenubarSubContent asChild>
               <motion.div
@@ -115,7 +117,7 @@ export default function DesktopHeader(): JSX.Element {
               className="hover:bg-primary hover:text-white transition-all duration-150 ease-out block hover:border-primary"
               onMouseEnter={() => handleMouseEnter(parentMenuTitle)}
             >
-              {item.title}
+              {tEntry("nav", item.title, item.title)}
             </Link>
           </MenubarItem>
         );
@@ -140,7 +142,7 @@ export default function DesktopHeader(): JSX.Element {
         {sections.map((section, sectionIndex) => (
           <div key={sectionIndex} className={minWidthClass}>
             <div className="px-2 py-1.5 text-sm font-semibold text-gray-700 border-b border-gray-200 mb-1 text-center">
-              {section.sectionTitle}
+              {tEntry("nav", section.sectionTitle, section.sectionTitle)}
             </div>
             <div className="space-y-0">
               {renderMenuItems(section.items, parentMenuTitle)}
@@ -285,10 +287,10 @@ export default function DesktopHeader(): JSX.Element {
                   href={item.href}
                   className="block font-bold text-[14.7px] leading-tight text-gray-900 px-3 py-1.5"
                 >
-                  {item.title}
+                  {tEntry("nav", item.title, item.title)}
                 </Link>
               ) : (
-                item.title
+                tEntry("nav", item.title, item.title)
               )}
             </MenubarTrigger>
             {((sections && sections.length > 0) ||
@@ -339,7 +341,7 @@ export default function DesktopHeader(): JSX.Element {
               className="flex-shrink-0 text-primary/60 group-hover:text-primary transition-colors duration-150"
             />
             <span className="text-[13.5px] text-gray-500 group-hover:text-gray-700 transition-colors duration-150 truncate">
-              Search anything...
+              {t("header.searchPlaceholder", "Search anything...")}
             </span>
           </span>
           <span className="flex items-center gap-1 flex-shrink-0">

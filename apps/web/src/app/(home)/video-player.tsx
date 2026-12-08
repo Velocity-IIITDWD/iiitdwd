@@ -89,7 +89,7 @@ export default function VideoPlayer({
             loop
             playsInline
             controls={controls}
-            onClick={(e) => {
+            onClick={e => {
               e.preventDefault();
               e.stopPropagation();
             }}

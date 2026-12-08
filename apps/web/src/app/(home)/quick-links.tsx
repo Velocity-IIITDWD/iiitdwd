@@ -1,6 +1,9 @@
+"use client";
+
 // quick-links.tsx
 import { Award, Building2, ClipboardList, GraduationCap } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "@/i18n/language-provider";
 
 const links = [
   {
@@ -30,12 +33,13 @@ const links = [
 ];
 
 export default function QuickLinksSection(): JSX.Element {
+  const { t, tEntry } = useTranslations("home");
   return (
     <div id="quick-links" className="w-full mb-10 px-4 sm:px-6 md:px-13">
       <div className="mx-auto max-w-5xl">
         {/* Section label */}
         <p className="text-center text-xs uppercase tracking-widest text-gray-400 font-semibold mb-4 sm:mb-5 font-grotesk">
-          Quick Links
+          {t("quickLinksTitle", "Quick Links")}
         </p>
 
         {/* Cards grid */}
@@ -59,7 +63,7 @@ export default function QuickLinksSection(): JSX.Element {
 
               {/* Label */}
               <span className="font-grotesk font-bold text-xs sm:text-sm md:text-[15px] uppercase tracking-wide text-gray-800 group-hover:text-gray-900 transition-colors duration-200 text-center">
-                {label}
+                {tEntry("nav", label, label)}
               </span>
 
               {/* Bottom accent bar */}

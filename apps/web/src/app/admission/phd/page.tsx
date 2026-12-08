@@ -21,8 +21,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCircle, Download, MailIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function PhDProgramPage() {
+  const { t } = useTranslations("phd");
   const [selectedTab, setSelectedTab] = useState("overview");
 
   return (
@@ -32,10 +34,13 @@ export default function PhDProgramPage() {
         <div className="rounded-lg bg-white border shadow-xl overflow-hidden">
           <div className="p-6 sm:p-8">
             <h1 className="text-large-title text-main font-bold">
-              Doctor of Philosophy (Ph.D.)
+              {t("title", "Doctor of Philosophy (Ph.D.)")}
             </h1>
             <p className="mt-2 text-title-2 text-gray-500">
-              Doctoral research opportunities in innovative technology domains
+              {t(
+                "subtitle",
+                "Doctoral research opportunities in innovative technology domains"
+              )}
             </p>
           </div>
         </div>
@@ -50,10 +55,16 @@ export default function PhDProgramPage() {
         className="w-full"
       >
         <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 h-fit gap-2">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="categories">Categories</TabsTrigger>
-          <TabsTrigger value="apply">How to Apply</TabsTrigger>
-          <TabsTrigger value="faq">FAQs</TabsTrigger>
+          <TabsTrigger value="overview">
+            {t("tabOverview", "Overview")}
+          </TabsTrigger>
+          <TabsTrigger value="categories">
+            {t("tabCategories", "Categories")}
+          </TabsTrigger>
+          <TabsTrigger value="apply">
+            {t("tabApply", "How to Apply")}
+          </TabsTrigger>
+          <TabsTrigger value="faq">{t("tabFaq", "FAQs")}</TabsTrigger>
         </TabsList>
 
         {/* Overview Tab */}

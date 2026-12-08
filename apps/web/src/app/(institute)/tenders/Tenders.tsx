@@ -21,6 +21,8 @@ import Link from "next/link";
 
 import { useState } from "react";
 import SortSearch from "./SortSearch";
+import { useTranslations } from "@/i18n/language-provider";
+import { INTL_LOCALES } from "@/i18n/config";
 
 type TendersProps = {
   active: Tender[];
@@ -38,6 +40,9 @@ type TabsContentContentProps = {
 
 // idk a better name sorry
 function TabsContentContent({ tabsData: tabsData }: TabsContentContentProps) {
+  const { t, locale } = useTranslations("tenders");
+  // English keeps the established en-GB format (e.g. "05 Mar 2026").
+  const dateLocale = locale === "en" ? undefined : INTL_LOCALES[locale];
   return (
     <>
       {tabsData.map(({ name, data }) => (
@@ -45,14 +50,20 @@ function TabsContentContent({ tabsData: tabsData }: TabsContentContentProps) {
           <Table>
             <TableHeader className="bg-main">
               <TableRow>
-                <TableHead className="text-white">No.</TableHead>
-                <TableHead className="text-white">Details</TableHead>
-                <TableHead className="text-center text-white">
-                  Download
-                </TableHead>
-                <TableHead className="text-white">Publish Date</TableHead>
                 <TableHead className="text-white">
-                  Submission Deadline
+                  {t("colNo", "No.")}
+                </TableHead>
+                <TableHead className="text-white">
+                  {t("colDetails", "Details")}
+                </TableHead>
+                <TableHead className="text-center text-white">
+                  {t("colDownload", "Download")}
+                </TableHead>
+                <TableHead className="text-white">
+                  {t("colPublishDate", "Publish Date")}
+                </TableHead>
+                <TableHead className="text-white">
+                  {t("colDeadline", "Submission Deadline")}
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -119,7 +130,7 @@ function TabsContentContent({ tabsData: tabsData }: TabsContentContentProps) {
                     )}
                   </TableCell>
                   <TableCell className="text-body font-normal">
-                    {toDateString(tender.publishDate as number)}
+                    {toDateString(tender.publishDate as number, dateLocale)}
                   </TableCell>
                   <TableCell
                     className={cn(
@@ -128,7 +139,10 @@ function TabsContentContent({ tabsData: tabsData }: TabsContentContentProps) {
                       "text-body font-normal"
                     )}
                   >
-                    {toDateTimeString(tender.submissionDeadline as number)}
+                    {toDateTimeString(
+                      tender.submissionDeadline as number,
+                      dateLocale
+                    )}
                   </TableCell>
                 </TableRow>
               ))}
@@ -146,6 +160,7 @@ function TabsContentContent({ tabsData: tabsData }: TabsContentContentProps) {
 }
 
 export default function Tenders({ active, archive }: TendersProps) {
+  const { t } = useTranslations("tenders");
   const [selectedTab, setSelectedTab] = useState("active");
   const [activeData, setActiveData] = useState(active);
   const [archiveData, setArchiveData] = useState(archive);
@@ -172,10 +187,10 @@ export default function Tenders({ active, archive }: TendersProps) {
           <div className="flex md:flex-row sm:justify-between w-full flex-col-reverse gap-2">
             <TabsList className="flex">
               <TabsTrigger className="px-8" value="active">
-                ACTIVE
+                {t("active", "ACTIVE")}
               </TabsTrigger>
               <TabsTrigger className="px-8" value="archive">
-                ARCHIVE
+                {t("archive", "ARCHIVE")}
               </TabsTrigger>
             </TabsList>
             <SortSearch

@@ -4,6 +4,7 @@ import { useRef } from "react";
 
 import { motion, useInView } from "framer-motion";
 import SectionHeading from "./layout/section-heading";
+import { useTranslations } from "@/i18n/language-provider";
 
 interface ProfileCardProps {
   title: string | null;
@@ -68,9 +69,12 @@ export function ProfileCard({
 }
 
 export function ProfileSection({ title, profiles }: ProfileSectionProps) {
+  const { tEntry } = useTranslations();
+  const rawTitle = title || "Building & Works Committee";
+  const displayTitle = tEntry("committee", rawTitle, rawTitle);
   return (
     <div className="py-8">
-      <SectionHeading title={title || "Building & Works Committee"} />
+      <SectionHeading title={displayTitle} />
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {profiles?.map((profile, index) => (
           <ProfileCard key={index} {...profile} index={index} />

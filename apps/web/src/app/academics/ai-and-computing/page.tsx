@@ -29,18 +29,24 @@ import {
   Users,
 } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function AIAndComputingPage() {
+  const { t } = useTranslations("programsExtra");
   return (
     <main className="px-4 md:px-8 pt-16 flex flex-col items-center gap-10 md:gap-14 lg:gap-20 mb-32 bg-gradient-to-b from-slate-50 via-white to-slate-50 transition-colors duration-300">
       {/* Hero Section */}
       <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 mt-10">
         <div className="flex-1 space-y-6">
-          <SectionHeading title="New Program" className="w-fit" free />
+          <SectionHeading
+            title={t("aicBadge", "New Program")}
+            className="w-fit"
+            free
+          />
           <h1 className="text-4xl md:text-6xl font-black text-[#193654] leading-[1.05]">
-            B.Tech in <br />
+            {t("aicTitlePrefix", "B.Tech in")} <br />
             <span className="text-[#193654]">
-              Artificial Intelligence and Computing (AIC)
+              {t("aicTitleMain", "Artificial Intelligence and Computing (AIC)")}
             </span>
           </h1>
           <p className="text-base md:text-lg text-gray-700 leading-relaxed max-w-2xl">
@@ -51,13 +57,13 @@ export default function AIAndComputingPage() {
               href="#curriculum"
               className="px-4 py-2 rounded-full bg-[#193654] text-white text-sm md:text-base font-semibold hover:bg-[#0f2740] transition-colors"
             >
-              Explore Curriculum
+              {t("aicExploreCurriculum", "Explore Curriculum")}
             </a>
             <a
               href="#pathways"
               className="px-4 py-2 rounded-full bg-white text-[#193654] text-sm md:text-base font-semibold border border-slate-200 hover:border-slate-300 transition-colors"
             >
-              AI Pathways: AIC and DSAI
+              {t("aicPathways", "AI Pathways: AIC and DSAI")}
             </a>
             <a
               href="#faculty"

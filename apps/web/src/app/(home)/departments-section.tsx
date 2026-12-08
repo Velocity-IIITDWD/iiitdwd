@@ -4,6 +4,8 @@ import { IconArrowUpRight, IconChevronRight } from "@tabler/icons-react";
 import { motion, useInView } from "motion/react";
 import Link from "next/link";
 import { useRef } from "react";
+import { useLanguage } from "@/i18n/language-provider";
+import T from "@/components/t";
 
 const DEPARTMENTS = [
   {
@@ -59,6 +61,7 @@ function DeptCard({
   dept: (typeof DEPARTMENTS)[number];
   index: number;
 }): JSX.Element {
+  const { t, tEntry } = useLanguage();
   return (
     <motion.div
       initial={{ opacity: 0, y: 28 }}
@@ -88,12 +91,15 @@ function DeptCard({
       <div className="flex flex-col flex-1 px-6 pt-5 pb-6">
         {/* Department name */}
         <h3 className="text-[15px] font-semibold text-[#193654] leading-[1.3] mb-2.5">
-          {dept.name}
+          {t(`homeSections.departments.${dept.id}.name`, dept.name)}
         </h3>
 
         {/* Description */}
         <p className="text-[13px] text-gray-500 leading-relaxed mb-5 flex-1">
-          {dept.description}
+          {t(
+            `homeSections.departments.${dept.id}.description`,
+            dept.description
+          )}
         </p>
 
         {/* Highlight tags */}
@@ -103,7 +109,7 @@ function DeptCard({
               key={tag}
               className="px-2 py-0.5 text-[11px] font-medium rounded bg-gray-50 text-gray-500 border border-gray-200"
             >
-              {tag}
+              {tEntry("homeSections.departments.tags", tag)}
             </span>
           ))}
         </div>
@@ -113,7 +119,7 @@ function DeptCard({
           href={dept.href}
           className="inline-flex items-center gap-1 text-[13px] font-medium text-[#193654]/70 hover:text-[#193654] underline-offset-2 hover:underline transition-all duration-200"
         >
-          Explore department
+          <T k="homeSections.departments.explore" />
           <IconChevronRight
             size={13}
             className="group-hover:translate-x-0.5 transition-transform duration-200"
@@ -154,7 +160,7 @@ export default function DepartmentsSection(): JSX.Element {
           </div>
           <div>
             <h2 className="text-lg md:text-xl font-bold text-[#193654]">
-              Departments in IIIT Dharwad
+              <T k="homeSections.departments.title" />
             </h2>
             <div className="h-0.5 w-12 bg-[#193654] rounded-full mt-1.5" />
           </div>
@@ -164,7 +170,7 @@ export default function DepartmentsSection(): JSX.Element {
           href="/academics/departments"
           className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-[#193654]/70 hover:text-[#193654] transition-colors duration-200"
         >
-          View all
+          <T k="homeSections.departments.viewAll" />
           <IconArrowUpRight size={15} />
         </Link>
       </div>
@@ -184,7 +190,7 @@ export default function DepartmentsSection(): JSX.Element {
           href="/academics/departments"
           className="inline-flex items-center gap-1 text-sm font-semibold text-[#193654]"
         >
-          View all departments
+          <T k="homeSections.departments.viewAllDepartments" />
           <IconChevronRight size={14} />
         </Link>
       </div>

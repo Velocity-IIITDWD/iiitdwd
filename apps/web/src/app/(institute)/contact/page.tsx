@@ -1,48 +1,63 @@
+"use client";
+
 import Link from "next/link";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function Page() {
+  const { t, tRich } = useTranslations("contact");
   return (
     <main>
       <div className="w-full text-title-3 font-normal max-w-xl md:max-w-3xl xl:max-w-5xl mx-auto px-4 md:px-8">
         <h1 className="text-main-title text-main my-6 md:my-12 font-bold">
-          Contact Us
+          {t("title", "Contact Us")}
         </h1>
 
         <div className="">
-          For directions, transportation options, and campus access details,
-          visit our{" "}
-          <Link
-            className="text-main underline"
-            href={"/institute/campus/how-to-reach/"}
-          >
-            How to Reach Us
-          </Link>{" "}
-          page. To check office timings and availability, refer to our{" "}
-          <Link
-            className="text-main underline"
-            href={"/institute/campus/working-hours/"}
-          >
-            Working Hours
-          </Link>{" "}
-          section. For specific office locations, consult the campus map or
-          departmental websites.
+          {tRich("intro", {
+            reach: chunk => (
+              <Link
+                className="text-main underline"
+                href={"/institute/campus/how-to-reach/"}
+              >
+                {chunk}
+              </Link>
+            ),
+            hours: chunk => (
+              <Link
+                className="text-main underline"
+                href={"/institute/campus/working-hours/"}
+              >
+                {chunk}
+              </Link>
+            ),
+          })}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8 md:my-16">
           <div className="flex flex-col gap-4 md:gap-8">
             <h2 className="text-large-title font-semibold text-main">
-              Institute Address
+              {t("addressTitle", "Institute Address")}
             </h2>
 
             <ul className="list-none">
-              <li>Indian Institute of Information Technology Dharwad,</li>
-              <li>Ittigatti Rd, near Sattur Colony, Karnataka 580009</li>
+              <li>
+                {t(
+                  "addressLine1",
+                  "Indian Institute of Information Technology Dharwad,"
+                )}
+              </li>
+              <li>
+                {t(
+                  "addressLine2",
+                  "Ittigatti Rd, near Sattur Colony, Karnataka 580009"
+                )}
+              </li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-4 md:gap-8">
             <h2 className="text-large-title font-semibold text-main">
-              Institute Phone
+              {t("phoneTitle", "Institute Phone")}
             </h2>
 
             <ul className="list-none">
@@ -56,24 +71,29 @@ export default function Page() {
           {/* Working Hours */}
           <div className="flex flex-col gap-4 md:gap-8">
             <h2 className="text-title-1 font-semibold text-main">
-              Working Hours
+              {t("workingHoursTitle", "Working Hours")}
             </h2>
             <ul className="list-none">
-              <li>Monday – Friday: 9:00 AM – 5:30 PM</li>
-              <li>Saturday – Sunday: Closed</li>
-              <li>Holidays: As per the official institute calendar</li>
+              <li>{t("monFri", "Monday – Friday: 9:00 AM – 5:30 PM")}</li>
+              <li>{t("satSun", "Saturday – Sunday: Closed")}</li>
+              <li>
+                {t(
+                  "holidays",
+                  "Holidays: As per the official institute calendar"
+                )}
+              </li>
             </ul>
           </div>
 
           {/* Undergraduate Admissions */}
           <div className="flex flex-col gap-4 md:gap-8">
             <h2 className="text-title-1 font-semibold text-main">
-              Undergraduate Admissions
+              {t("ugAdmissionsTitle", "Undergraduate Admissions")}
             </h2>
             <ul className="list-none">
-              <li>Phone: +91 836 2250879</li>
+              <li>{t("phoneLabel", "Phone:")} +91 836 2250879</li>
               <li>
-                Email:
+                {t("emailLabel", "Email:")}{" "}
                 <a
                   href="mailto:contact@iiitdwd.ac.in"
                   className="text-main underline"
@@ -87,12 +107,12 @@ export default function Page() {
           {/* Graduate (Ph.D.) Admissions */}
           <div className="flex flex-col gap-4 md:gap-8">
             <h2 className="text-title-1 font-semibold text-main">
-              Graduate (Ph.D.) Admissions
+              {t("phdAdmissionsTitle", "Graduate (Ph.D.) Admissions")}
             </h2>
             <ul className="list-none">
-              <li>Phone: +91 836 2250879</li>
+              <li>{t("phoneLabel", "Phone:")} +91 836 2250879</li>
               <li>
-                Email:
+                {t("emailLabel", "Email:")}{" "}
                 <a
                   href="mailto:contact@iiitdwd.ac.in"
                   className="text-main underline"
@@ -106,12 +126,12 @@ export default function Page() {
           {/* Placements & Internships */}
           <div className="flex flex-col gap-4 md:gap-8">
             <h2 className="text-title-1 font-semibold text-main">
-              Placements & Internships
+              {t("placementsTitle", "Placements & Internships")}
             </h2>
             <ul className="list-none">
-              <li>Phone: +91 836 2250879</li>
+              <li>{t("phoneLabel", "Phone:")} +91 836 2250879</li>
               <li>
-                Email:
+                {t("emailLabel", "Email:")}{" "}
                 <a
                   href="mailto:cgc@iiitdwd.ac.in"
                   className="text-main underline"

@@ -1,26 +1,29 @@
 "use client";
 import SectionHeading from "@/components/layout/section-heading";
 import Image from "next/image";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function HeroSection() {
+  const { t } = useTranslations("studentLife");
   return (
     <div className="relative min-h-[calc(100dvh-4rem)] w-full">
       <div className="absolute inset-0 w-full h-full">
         <div className="h-full flex flex-col lg:block">
           <div className="relative lg:absolute left-0 top-0 w-full lg:w-[60%] h-auto lg:h-full z-10 flex items-center p-8 lg:p-0">
             <div className="max-w-xl mx-auto lg:mx-0 lg:ml-12 xl:ml-24 space-y-8">
-              <SectionHeading title="Student Life" />
+              <SectionHeading title={t("badge", "Student Life")} />
               <h1 className="text-main-title font-bold text-left">
-                EXPERIENCE THE
+                {t("heroLine1", "EXPERIENCE THE")}
                 <br />
-                STUDENT
+                {t("heroLine2", "STUDENT")}
                 <br />
-                COMMUNITY
+                {t("heroLine3", "COMMUNITY")}
               </h1>
               <p className="text-gray-600 text-title-2 max-w-lg text-left">
-                At our university, every student can take small steps to reach
-                their giant leaps through unique educational opportunities,
-                student organizations, campus resources and more.
+                {t(
+                  "heroSubtitle",
+                  "At our university, every student can take small steps to reach their giant leaps through unique educational opportunities, student organizations, campus resources and more."
+                )}
               </p>
             </div>
           </div>

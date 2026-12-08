@@ -15,7 +15,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "../ui/button";
 import DesktopHeader from "./desktop-header";
+import LanguageSwitcher from "./language-switcher";
 import MobileHeader from "./mobile-header";
+import { useTranslations } from "@/i18n/language-provider";
 
 const SPRING_CONFIG = { type: "spring" as const, stiffness: 300, damping: 35 };
 const EXPANDED_LOGO_HEIGHT = "clamp(3rem, 5vw, 6rem)";
@@ -25,6 +27,7 @@ const SCROLLED_HEADER_MAX_HEIGHT = "clamp(3.5rem, 4.5vw, 4.5rem)";
 const EXPANDED_HEADER_MAX_HEIGHT = "clamp(8rem, 13vw, 13rem)";
 
 function AnimatedNavbar(): JSX.Element {
+  const { t } = useTranslations("header");
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { query } = useKBar();
@@ -206,7 +209,7 @@ function AnimatedNavbar(): JSX.Element {
                         className="flex-shrink-0 text-primary/60 group-hover:text-primary transition-colors duration-150"
                       />
                       <span className="text-[14px] text-gray-500 group-hover:text-gray-700 transition-colors duration-150 truncate">
-                        Search anything...
+                        {t("searchPlaceholder", "Search anything...")}
                       </span>
                     </span>
                     <span className="flex items-center gap-1 flex-shrink-0">
@@ -295,8 +298,9 @@ function AnimatedNavbar(): JSX.Element {
 }
 
 function TopBar(): JSX.Element {
+  const { t } = useTranslations("header");
   return (
-    <div className="z-50 w-full bg-primary px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs md:text-callout text-slate-300 md:px-8 border-b border-primary/20">
+    <div className="z-50 w-full bg-primary px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs md:text-callout text-slate-300 md:px-8 border-b border-primary/20 flex items-center justify-between gap-2">
       <div className="hidden md:flex">
         <a
           href="mailto:info@iiitdwd.ac.in"
@@ -307,14 +311,16 @@ function TopBar(): JSX.Element {
           <span>info@iiitdwd.ac.in</span>
         </a>
       </div>
-      <div className="flex items-center justify-center sm:justify-end gap-x-2.5 sm:gap-x-3.5 gap-y-1 w-full sm:w-auto overflow-x-auto no-scrollbar py-0.5 whitespace-nowrap text-center">
+      {/* Portal links scroll sideways on small screens; the language switcher
+          stays outside the scroll area so it is always visible. */}
+      <div className="flex items-center justify-between sm:justify-end gap-x-2.5 sm:gap-x-3.5 gap-y-1 min-w-0 flex-1 md:flex-none md:ml-auto overflow-x-auto no-scrollbar py-0.5 whitespace-nowrap text-center">
         <Link
           href="https://iiitdwd.samarth.edu.in/index.php/site/login"
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-white transition-colors whitespace-nowrap"
         >
-          Samarth Portal
+          {t("samarthPortal", "Samarth Portal")}
         </Link>
         <span className="text-slate-600 hidden xs:inline">•</span>
         <Link
@@ -323,21 +329,21 @@ function TopBar(): JSX.Element {
           rel="noopener noreferrer"
           className="hover:text-white transition-colors whitespace-nowrap"
         >
-          AIMS
+          {t("aims", "AIMS")}
         </Link>
         <span className="text-slate-600 hidden xs:inline">•</span>
         <Link
           href="/RTI"
           className="hover:text-white transition-colors whitespace-nowrap"
         >
-          RTI
+          {t("rti", "RTI")}
         </Link>
         <span className="text-slate-600 hidden xs:inline">•</span>
         <Link
           href="/academics/nirf"
           className="hover:text-white transition-colors whitespace-nowrap"
         >
-          NIRF
+          {t("nirf", "NIRF")}
         </Link>
         <span className="text-slate-600 hidden xs:inline">•</span>
         <Link
@@ -346,9 +352,10 @@ function TopBar(): JSX.Element {
           rel="noopener noreferrer"
           className="hover:text-white transition-colors whitespace-nowrap"
         >
-          Students Fee Portal
+          {t("studentsFeePortal", "Students Fee Portal")}
         </Link>
       </div>
+      <LanguageSwitcher variant="topbar" />
     </div>
   );
 }

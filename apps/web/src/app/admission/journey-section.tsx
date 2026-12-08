@@ -141,10 +141,7 @@ const JourneySection = () => {
                   Learn about tuition fees available at IIIT Dharwad.
                 </p>
 
-                <Link
-                  href={"/admission/btech"}
-                  className="w-fit flex"
-                >
+                <Link href={"/admission/btech"} className="w-fit flex">
                   <Button
                     variant="outline"
                     className="bg-main flex items-center hover:bg-main/90 text-white hover:text-white transition-colors rounded h-12 border-0 px-6"

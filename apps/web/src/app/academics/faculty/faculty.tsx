@@ -13,6 +13,7 @@ import { QueryFacultyResult } from "@/sanity/types";
 import { Filter, Search, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslations } from "@/i18n/language-provider";
 
 // Move these outside the component
 const departmentMapping: Record<string, string> = {
@@ -43,6 +44,7 @@ function FacultySearchPage({
 }: {
   facultyData: QueryFacultyResult;
 }) {
+  const { t } = useTranslations("academics");
   const [departmentParam, setDepartmentParam] = useState<string | null>(null);
 
   // Extract unique departments from faculty data
@@ -188,7 +190,9 @@ function FacultySearchPage({
                 </div>
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Departments</SelectItem>
+                <SelectItem value="all">
+                  {t("allDepartments", "All Departments")}
+                </SelectItem>
                 {departments
                   .filter(d => d !== "all")
                   .map((department, index) => (
@@ -207,7 +211,10 @@ function FacultySearchPage({
             <input
               type="text"
               className="block w-full pl-10 pr-10 text-title-3 font-normal py-3 border bg-white border-gray-200 rounded-lg focus:ring-main focus:border-main outline-none transition-colors"
-              placeholder="Search by name, position, or research area..."
+              placeholder={t(
+                "searchFaculty",
+                "Search by name, position, or research area..."
+              )}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
             />

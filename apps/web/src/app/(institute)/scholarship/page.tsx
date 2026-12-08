@@ -1,18 +1,22 @@
+"use client";
+
 import Link from "next/link";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function ScholarshipsPage() {
+  const { t } = useTranslations("scholarship");
   return (
     <main>
       <div className="w-full text-title-3 font-normal max-w-xl md:max-w-3xl xl:max-w-5xl mx-auto px-4 md:px-8">
         <h1 className="text-main-title text-main my-6 md:my-12 font-bold">
-          Scholarships
+          {t("title", "Scholarships")}
         </h1>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-8 md:my-16">
           {/* All Meritorious */}
           <div className="flex flex-col gap-4 md:gap-8">
             <h2 className="text-title-1 font-semibold text-main">
-              All Meritorious Scholarships
+              {t("meritorious", "All Meritorious Scholarships")}
             </h2>
             <ul className="list-none">
               <li>
@@ -21,7 +25,7 @@ export default function ScholarshipsPage() {
                   className="text-main underline"
                   target="_blank"
                 >
-                  View PDF
+                  {t("viewPdf", "View PDF")}
                 </Link>
               </li>
             </ul>
@@ -30,7 +34,7 @@ export default function ScholarshipsPage() {
           {/* Tentative Documents */}
           <div className="flex flex-col gap-4 md:gap-8">
             <h2 className="text-title-1 font-semibold text-main">
-              Tentative Documents Required
+              {t("tentativeDocs", "Tentative Documents Required")}
             </h2>
             <ul className="list-none">
               <li>
@@ -39,7 +43,7 @@ export default function ScholarshipsPage() {
                   className="text-main underline"
                   target="_blank"
                 >
-                  View PDF
+                  {t("viewPdf", "View PDF")}
                 </Link>
               </li>
             </ul>
@@ -48,7 +52,7 @@ export default function ScholarshipsPage() {
           {/* OBC Category */}
           <div className="flex flex-col gap-4 md:gap-8">
             <h2 className="text-title-1 font-semibold text-main">
-              OBC Category
+              {t("obcCategory", "OBC Category")}
             </h2>
             <ul className="list-none">
               <li>
@@ -57,7 +61,7 @@ export default function ScholarshipsPage() {
                   className="text-main underline"
                   target="_blank"
                 >
-                  View PDF
+                  {t("viewPdf", "View PDF")}
                 </Link>
               </li>
             </ul>
@@ -66,7 +70,7 @@ export default function ScholarshipsPage() {
           {/* PWD Category */}
           <div className="flex flex-col gap-4 md:gap-8">
             <h2 className="text-title-1 font-semibold text-main">
-              PWD Category
+              {t("pwdCategory", "PWD Category")}
             </h2>
             <ul className="list-none">
               <li>
@@ -75,7 +79,7 @@ export default function ScholarshipsPage() {
                   className="text-main underline"
                   target="_blank"
                 >
-                  View PDF
+                  {t("viewPdf", "View PDF")}
                 </Link>
               </li>
             </ul>
@@ -84,7 +88,7 @@ export default function ScholarshipsPage() {
           {/* SC Category */}
           <div className="flex flex-col gap-4 md:gap-8">
             <h2 className="text-title-1 font-semibold text-main">
-              SC Category
+              {t("scCategory", "SC Category")}
             </h2>
             <ul className="list-none">
               <li>
@@ -93,7 +97,7 @@ export default function ScholarshipsPage() {
                   className="text-main underline"
                   target="_blank"
                 >
-                  View PDF
+                  {t("viewPdf", "View PDF")}
                 </Link>
               </li>
             </ul>

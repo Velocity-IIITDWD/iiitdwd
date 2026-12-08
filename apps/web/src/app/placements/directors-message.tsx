@@ -3,8 +3,10 @@
 import director from "@/assets/director.jpg";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { useTranslations } from "@/i18n/language-provider";
 
 const DirectorsMessage = () => {
+  const { t } = useTranslations("placements");
   const messageRef = useRef(null);
   const isMessageVisible = useInView(messageRef, { once: false, amount: 0.2 });
 
@@ -28,7 +30,8 @@ const DirectorsMessage = () => {
         }}
         className="text-main-title font-bold text-primary mb-8 text-center"
       >
-        Director's <span className="text-main">Message</span>
+        {t("directorsMessage", "Director's")}{" "}
+        <span className="text-main">{t("messageWord", "Message")}</span>
       </motion.h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

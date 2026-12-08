@@ -1,3 +1,4 @@
 pnpm lint
 pnpm format
+pnpm --filter web check-i18n
 # pnpm check-types

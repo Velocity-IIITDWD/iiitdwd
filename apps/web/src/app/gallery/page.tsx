@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ImageIcon, Loader2, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useTranslations } from "@/i18n/language-provider";
 
 interface ImageData {
   url: string;
@@ -11,6 +12,7 @@ interface ImageData {
 }
 
 export default function GalleryPage() {
+  const { t } = useTranslations("gallery");
   const [images, setImages] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -91,12 +93,13 @@ export default function GalleryPage() {
               </span>
             </div>
             <h1 className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight leading-[1.1]">
-              Campus Gallery
+              {t("title", "Campus Gallery")}
             </h1>
             <p className="text-base md:text-lg opacity-95 max-w-2xl leading-relaxed font-medium">
-              Explore the vibrant life, stunning architecture, and memorable
-              moments at IIIT Dharwad through our curated collection of campus
-              photographs.
+              {t(
+                "subtitle",
+                "Explore the vibrant life, stunning architecture, and memorable moments at IIIT Dharwad through our curated collection of campus photographs."
+              )}
             </p>
             <div className="mt-8 flex items-center gap-4 text-sm font-medium">
               <div className="flex items-center gap-2">
@@ -116,7 +119,7 @@ export default function GalleryPage() {
           <div className="flex flex-col items-center justify-center py-20 gap-4">
             <Loader2 className="w-12 h-12 animate-spin text-main" />
             <p className="text-gray-500 text-lg font-semibold">
-              Loading gallery...
+              {t("loading", "Loading gallery...")}
             </p>
           </div>
         ) : images.length === 0 ? (

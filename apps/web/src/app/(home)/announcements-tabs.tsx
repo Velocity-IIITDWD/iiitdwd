@@ -2,6 +2,7 @@
 
 import { IconBell, IconBriefcase } from "@tabler/icons-react";
 import { useState } from "react";
+import T from "@/components/t";
 
 export default function AnnouncementsTabs({
   announcements,
@@ -33,7 +34,7 @@ export default function AnnouncementsTabs({
             }`}
           />
           <span className="text-[15px] xl:text-[14.5px] tracking-wide">
-            Announcements
+            <T k="homeSections.updates.announcements" />
           </span>
           {activeTab === "announcements" && (
             <div className="absolute bottom-0 left-0 w-full h-[3px] bg-[#193654] rounded-t-full" />
@@ -55,7 +56,7 @@ export default function AnnouncementsTabs({
             }`}
           />
           <span className="text-[15px] xl:text-[14.5px] tracking-wide">
-            Careers
+            <T k="homeSections.updates.careers" />
           </span>
           {activeTab === "careers" && (
             <div className="absolute bottom-0 left-0 w-full h-[3px] bg-[#193654] rounded-t-full" />

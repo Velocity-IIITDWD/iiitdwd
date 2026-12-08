@@ -6,8 +6,10 @@ import HigherStudiesContact from "./higher-studies-contact";
 import PlacementProcedure from "./placement-procedure";
 import PlacementStatistics from "./placement-stats";
 import PreviousRecruiters from "./previous-recruiters";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function Page() {
+  const { t } = useTranslations("placements");
   // Create refs for sections we want to observe
   const statsRef = useRef(null);
   const trackRecordRef = useRef(null);
@@ -59,13 +61,7 @@ export default function Page() {
           className="text-main-title font-bold text-center text-primary mb-8 relative"
         >
           <span className="relative inline-block">
-            WHY RECRUIT FROM US?
-            {/* <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: '100%' }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-              className="absolute h-1 bg-main bottom-0 left-0"
-            /> */}
+            {t("whyRecruit", "WHY RECRUIT FROM US?")}
           </span>
         </motion.h1>
         <motion.p
@@ -74,9 +70,10 @@ export default function Page() {
           transition={{ delay: 0.4, duration: 0.6 }}
           className="text-title-2 text-gray-700 max-w-4xl mx-auto mb-12 text-center"
         >
-          When it comes to recruiting top-notch candidates, IIIT Dharwad stands
-          head and shoulders above the rest. Our institution isn't just a place
-          of learning; it's a launchpad for exceptional careers.
+          {t(
+            "whyRecruitIntro",
+            "When it comes to recruiting top-notch candidates, IIIT Dharwad stands head and shoulders above the rest. Our institution isn't just a place of learning; it's a launchpad for exceptional careers."
+          )}
         </motion.p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {[

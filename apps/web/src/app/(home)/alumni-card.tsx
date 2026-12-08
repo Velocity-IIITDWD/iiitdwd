@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { Review } from "@/types/alumni";
 import Image from "next/image";
 import Link from "next/link";
+import T from "@/components/t";
 
 interface ReviewCardProps extends Review {
   onClick?: () => void;
@@ -38,7 +39,12 @@ export const AlumniCard = ({
           </figcaption>
           <p className="text-footnote text-main/70 text-left flex justify-between w-full">
             {designation}
-            <span className="text-main/70 pl-4">Batch - {graduationYear}</span>
+            <span className="text-main/70 pl-4">
+              <T
+                k="homeSections.alumni.batch"
+                values={{ year: graduationYear }}
+              />
+            </span>
           </p>
         </div>
       </div>

@@ -18,18 +18,20 @@ import {
 import { BTechCSEProgram } from "@/data/academics/cse-data";
 import { useState } from "react";
 import ContentTypes from "./content-types";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function MainContent({
   currentDept,
 }: {
   currentDept: BTechCSEProgram;
 }) {
+  const { t } = useTranslations("academics");
   const [selectedSemester, setSelectedSemester] = useState(0);
 
   return (
     <div className="flex-1 md:px-8">
       <h1 className="text-large-title font-bold mb-4 hover:text-main transition-colors">
-        Academic Programs in {currentDept?.name}
+        {t("programsIn", "Academic Programs in")} {currentDept?.name}
       </h1>
       <div className="mb-12">
         <p className="text-title-3 font-normal mb-6">
@@ -38,7 +40,7 @@ export default function MainContent({
 
         <div className="bg-white border border-gray-400 shadow-md p-6 rounded-lg mb-8 hover:shadow-lg transition-all duration-300">
           <h3 className="text-title-1 font-semibold mb-3 text-main">
-            Department Head
+            {t("departmentHead", "Department Head")}
           </h3>
           <div className="flex items-center mb-3">
             {currentDept?.hod_image && (

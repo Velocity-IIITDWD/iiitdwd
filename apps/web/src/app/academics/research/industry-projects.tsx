@@ -37,8 +37,10 @@ import {
 import { IndustryProject, industryProjects } from "@/data/industry-projects";
 import { ChevronDown, FilterX, MoreHorizontal, Search } from "lucide-react";
 import React, { useState } from "react";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function IndustryProjects() {
+  const { t } = useTranslations("academics");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [sortColumn, setSortColumn] = useState<keyof IndustryProject>("id");
@@ -204,7 +206,7 @@ export default function IndustryProjects() {
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle>Industry Collaboration Projects</CardTitle>
+        <CardTitle>{t("industryProjects", "Industry Projects")}</CardTitle>
         <CardDescription>
           Projects in collaboration with industry partners
         </CardDescription>
@@ -212,7 +214,7 @@ export default function IndustryProjects() {
           <div className="relative w-full md:w-64">
             <Search className="absolute left-2 top-2.5 h-4 w-4 text-gray-500" />
             <Input
-              placeholder="Search projects..."
+              placeholder={t("searchProjects", "Search projects...")}
               className="pl-8 bg-white text-primary"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}

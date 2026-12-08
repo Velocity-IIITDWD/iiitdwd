@@ -15,28 +15,31 @@ import {
   Layers,
 } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function MinorProgramsPage(): JSX.Element {
+  const { t } = useTranslations("programsExtra");
   return (
     <main className="px-4 md:px-8 pt-16 flex flex-col items-center gap-10 md:gap-14 lg:gap-20 mb-32 bg-gray-50/50 dark:bg-neutral-950 font-sans transition-colors duration-300">
       {/* Hero Section */}
       <div className="text-center space-y-6 max-w-5xl mx-auto">
         <SectionHeading
-          title="Minor Programs"
+          title={t("minorBadge", "Minor Programs")}
           className="w-fit mx-auto"
           free
           reverse
         />
         <h1 className="text-4xl md:text-5xl lg:text-7xl font-extrabold text-primary dark:text-white tracking-tight transition-colors">
-          Diversify Your{" "}
+          {t("minorTitlePrefix", "Diversify Your")}{" "}
           <span className="bg-gradient-to-r from-primary via-main to-primary dark:from-blue-300 dark:via-orange-400 dark:to-blue-300 bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient-flow relative inline-block">
-            Academic Portfolio
+            {t("minorTitleHighlight", "Academic Portfolio")}
           </span>
         </h1>
         <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed transition-colors">
-          Gain expertise in an additional field of study. Complement your major,
-          enhance your skill set, and open up new career pathways with our
-          specialized minor programs.
+          {t(
+            "minorSubtitle",
+            "Gain expertise in an additional field of study. Complement your major, enhance your skill set, and open up new career pathways with our specialized minor programs."
+          )}
         </p>
       </div>
 

@@ -5,6 +5,7 @@ import { RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AlumniCard } from "./alumni-card";
+import T from "@/components/t";
 
 const shuffleArray = <T,>(array: T[]): T[] => {
   const shuffled = [...array];
@@ -75,8 +76,12 @@ export default function AlumniSection({
     <div className="relative">
       <div className="z-[2] relative py-8 sm:py-10 md:py-12 w-full flex flex-col items-center">
         <div className="mt-2 sm:mt-4 w-full text-primary text-center px-4 font-semibold text-lg sm:text-2xl md:text-large-title leading-snug">
-          <h1>Explore inspiring journeys and achievements</h1>
-          <h2>from our thriving alumni community.</h2>
+          <h1>
+            <T k="homeSections.alumni.headingLine1" />
+          </h1>
+          <h2>
+            <T k="homeSections.alumni.headingLine2" />
+          </h2>
         </div>
 
         <div className="flex justify-center mt-4 sm:mt-6">
@@ -89,7 +94,7 @@ export default function AlumniSection({
             <RefreshCw
               className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${isShuffling ? "animate-spin" : ""}`}
             />
-            Shuffle Alumni
+            <T k="homeSections.alumni.shuffle" />
           </Button>
         </div>
 
@@ -111,7 +116,9 @@ export default function AlumniSection({
 
         <div className="mt-10 flex gap-4">
           <Link href="/alumni-testimonials">
-            <Button className="cursor-pointer">View All</Button>
+            <Button className="cursor-pointer">
+              <T k="homeSections.alumni.viewAll" />
+            </Button>
           </Link>
         </div>
       </div>

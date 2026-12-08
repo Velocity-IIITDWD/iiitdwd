@@ -1,5 +1,8 @@
 "use client";
 
+import LocalizedDate from "@/components/localized-date";
+import { useLanguage } from "@/i18n/language-provider";
+
 import {
   ArrowRightIcon,
   CalendarIcon,
@@ -9,6 +12,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
+import T from "@/components/t";
 
 export interface EventItem {
   url?: string;
@@ -29,16 +33,11 @@ function getEventImageUrl(url?: string): string {
   return `https://assets.iiitdwd.ac.in/${url}`;
 }
 
-function formatDisplayDate(dateStr?: string): string | null {
-  if (!dateStr) return null;
-  const d = new Date(dateStr);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString("en-US", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
+const EVENT_DATE_FORMAT: Intl.DateTimeFormatOptions = {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+};
 
 export default function EventsSection({
   events,
@@ -46,6 +45,7 @@ export default function EventsSection({
   events: EventItem[];
 }): JSX.Element {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
 
   const scroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
@@ -66,7 +66,7 @@ export default function EventsSection({
       <button
         onClick={() => scroll("left")}
         className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white border border-gray-200 rounded-full p-2 shadow-md transition-all duration-300 hover:shadow-lg -ml-4 hidden md:block"
-        aria-label="Scroll left"
+        aria-label={t("homeSections.news.scrollLeft")}
       >
         <ChevronLeftIcon size={20} className="text-[#193654]" />
       </button>
@@ -74,7 +74,7 @@ export default function EventsSection({
       <button
         onClick={() => scroll("right")}
         className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white border border-gray-200 rounded-full p-2 shadow-md transition-all duration-300 hover:shadow-lg -mr-4 hidden md:block"
-        aria-label="Scroll right"
+        aria-label={t("homeSections.news.scrollRight")}
       >
         <ChevronRightIcon size={20} className="text-[#193654]" />
       </button>
@@ -108,7 +108,12 @@ export default function EventsSection({
                 {item?.eventDate && (
                   <div className="absolute top-2.5 left-2.5 bg-[#193654]/90 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-sm border border-white/20 flex items-center gap-1.5">
                     <CalendarIcon size={12} className="text-white" />
-                    <span>{formatDisplayDate(item.eventDate)}</span>
+                    <span>
+                      <LocalizedDate
+                        date={item.eventDate}
+                        options={EVENT_DATE_FORMAT}
+                      />
+                    </span>
                   </div>
                 )}
               </div>
@@ -130,12 +135,12 @@ export default function EventsSection({
                     }
                     className="inline-flex gap-2 uppercase w-fit text-xs font-semibold text-white hover:bg-[#193654]/90 transition-all duration-300 bg-[#193654] rounded-md px-4 py-2.5 items-center shadow-sm hover:shadow-md mt-auto"
                   >
-                    Read More
+                    <T k="homeSections.news.readMore" />
                     <ArrowRightIcon size={14} />
                   </Link>
                 ) : (
                   <span className="text-xs text-gray-400 mt-auto font-medium">
-                    Event Details
+                    <T k="homeSections.news.eventDetails" />
                   </span>
                 )}
               </div>

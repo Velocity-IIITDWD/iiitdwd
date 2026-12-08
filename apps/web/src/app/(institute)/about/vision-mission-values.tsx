@@ -1,4 +1,9 @@
+"use client";
+
+import { useTranslations } from "@/i18n/language-provider";
+
 export default function VisionMissionValues() {
+  const { t } = useTranslations("about");
   return (
     <div className="px-6 w-full relative overflow-x-hidden">
       <div className="w-full relative overflow-hidden">
@@ -25,39 +30,48 @@ export default function VisionMissionValues() {
 
           <div className="[grid-area:2/2] lg:[grid-area:2/2/span_1/span_3] bg-gradient-to-br from-primary h-full to-main p-6 text-white flex flex-col justify-between">
             <div>
-              <h2 className="text-large-title mb-4">Our Vision</h2>
+              <h2 className="text-large-title mb-4">
+                {t("visionTitle", "Our Vision")}
+              </h2>
               <p className="text-title-2">
-                To be a globally renowned academy of information technology for
-                societal development.
+                {t(
+                  "visionText",
+                  "To be a globally renowned academy of information technology for societal development."
+                )}
               </p>
             </div>
           </div>
 
           <div className="[grid-area:4/2] md:[grid-area:2/3] lg:[grid-area:2/5/span_1/span_5] bg-gradient-to-b from-white/30 to-white hover:shadow p-6 flex flex-col justify-between">
             <h2 className="text-large-title font-bold mb-4 text-gray-800">
-              Our Mission
+              {t("missionTitle", "Our Mission")}
             </h2>
             <ul className="space-y-2 text-title-2 font-medium text-gray-700">
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
                 <p>
-                  To produce globally competent information technology
-                  professionals with the right mix of professional skills and
-                  ethical, societal and environmental concerns.
+                  {t(
+                    "mission1",
+                    "To produce globally competent information technology professionals with the right mix of professional skills and ethical, societal and environmental concerns."
+                  )}
                 </p>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
                 <p>
-                  To solve local problems using global technologies and solve
-                  global problems using local technologies across disciplines.
+                  {t(
+                    "mission2",
+                    "To solve local problems using global technologies and solve global problems using local technologies across disciplines."
+                  )}
                 </p>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
                 <p>
-                  To project the nation to the forefront of information
-                  technology research and development.
+                  {t(
+                    "mission3",
+                    "To project the nation to the forefront of information technology research and development."
+                  )}
                 </p>
               </li>
             </ul>

@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/i18n/language-provider";
 import Link from "next/link";
 import { AnnouncementItem } from "./notification";
 import {
@@ -6,15 +7,16 @@ import {
   IconCalendarEvent,
   IconPinned,
 } from "@tabler/icons-react";
+import T from "@/components/t";
 
 export default function AnnouncementComponent({
   announcements,
   viewAllLink = "/announcements",
-  viewAllText = "View all Announcements",
+  viewAllText,
 }: {
   announcements: AnnouncementItem[];
   viewAllLink?: string;
-  viewAllText?: string;
+  viewAllText?: JSX.Element | string;
 }): JSX.Element {
   const pinnedAnnouncementItems = announcements
     .filter(item => item.isPinned)
@@ -24,6 +26,8 @@ export default function AnnouncementComponent({
     ...announcements.filter(item => item.isPinned).slice(2),
     ...announcements.filter(item => !item.isPinned),
   ];
+
+  const { formatDate } = useLanguage();
 
   // Improved date formatter that returns an object for the calendar block
   const parseDateForBlock = (dateString: string | null | undefined) => {
@@ -50,12 +54,8 @@ export default function AnnouncementComponent({
     }
 
     if (parsedDate && !isNaN(parsedDate.getTime())) {
-      const month = new Intl.DateTimeFormat("en-US", { month: "short" }).format(
-        parsedDate
-      );
-      const day = new Intl.DateTimeFormat("en-US", { day: "2-digit" }).format(
-        parsedDate
-      );
+      const month = formatDate(parsedDate, { month: "short" });
+      const day = formatDate(parsedDate, { day: "2-digit" });
       const year = parsedDate.getFullYear();
       return { month, day, year };
     }
@@ -95,7 +95,8 @@ export default function AnnouncementComponent({
                   <div className="flex-1 min-w-0 pt-0.5">
                     <div className="flex items-center gap-2 mb-1">
                       <span className="px-2 py-0.5 rounded text-[9px] font-extrabold bg-[#193654] text-white uppercase tracking-wider flex items-center gap-1 shadow-xs">
-                        <IconPinned size={10} stroke={2.5} /> Featured
+                        <IconPinned size={10} stroke={2.5} />{" "}
+                        <T k="homeSections.updates.featured" />
                       </span>
                       {dateBlock && (
                         <span className="text-[11px] text-gray-400 font-semibold">
@@ -159,7 +160,7 @@ export default function AnnouncementComponent({
           href={viewAllLink}
           className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#193654] hover:underline transition-colors"
         >
-          {viewAllText}
+          {viewAllText ?? <T k="homeSections.updates.viewAllAnnouncements" />}
           <IconArrowRight
             size={15}
             className="group-hover:translate-x-1 transition-transform"

@@ -30,8 +30,10 @@ import {
 import { Project, projects } from "@/data/research";
 import { ChevronDown, MoreHorizontal, Search } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function SponsoredProjects() {
+  const { t } = useTranslations("academics");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [sortColumn, setSortColumn] = useState<keyof Project>("id");
@@ -168,12 +170,12 @@ export default function SponsoredProjects() {
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle>Research Projects</CardTitle>
+        <CardTitle>{t("sponsoredProjects", "Sponsored Projects")}</CardTitle>
         <div className="flex justify-between items-center mt-4">
           <div className="relative w-64">
             <Search className="absolute left-2 top-2.5 h-4 w-4 text-gray-500" />
             <Input
-              placeholder="Search projects..."
+              placeholder={t("searchProjects", "Search projects...")}
               className="pl-8 bg-white text-primary"
               value={searchQuery}
               onChange={e => {

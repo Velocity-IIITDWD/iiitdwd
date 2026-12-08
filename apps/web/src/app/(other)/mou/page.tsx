@@ -29,8 +29,10 @@ import {
 import { MoU, mouData } from "@/data/mou";
 import { ArrowUpDown, Filter, Search } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function MoUPage() {
+  const { t } = useTranslations("mou");
   const [searchTerm, setSearchTerm] = useState("");
   const [yearFilter, setYearFilter] = useState<string>("");
   const [sortConfig, setSortConfig] = useState<{
@@ -108,10 +110,13 @@ export default function MoUPage() {
       <Card className="mb-8">
         <CardHeader className="text-main">
           <CardTitle className="text-large-title font-bold">
-            IIIT Dharwad - Memorandum of Understanding
+            {t("title", "IIIT Dharwad - Memorandum of Understanding")}
           </CardTitle>
           <CardDescription className="text-gray-500 text-title-3 text-lg">
-            Collaborative partnerships for academic and research excellence
+            {t(
+              "subtitle",
+              "Collaborative partnerships for academic and research excellence"
+            )}
           </CardDescription>
         </CardHeader>
         <CardContent className="pt-6">
@@ -119,7 +124,10 @@ export default function MoUPage() {
             <div className="flex items-center relative w-full md:w-2/3">
               <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
               <Input
-                placeholder="Search by name, partner or overview..."
+                placeholder={t(
+                  "searchPlaceholder",
+                  "Search by name, partner or overview..."
+                )}
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 className="pl-10 border-main"
@@ -129,10 +137,12 @@ export default function MoUPage() {
               <Filter className="h-4 w-4 text-gray-400" />
               <Select value={yearFilter} onValueChange={setYearFilter}>
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Filter by year" />
+                  <SelectValue placeholder={t("filterYear", "Filter by year")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Years</SelectItem>
+                  <SelectItem value="all">
+                    {t("allYears", "All Years")}
+                  </SelectItem>
                   {uniqueYears.map(year => (
                     <SelectItem key={year} value={String(year)}>
                       {year}
@@ -157,7 +167,7 @@ export default function MoUPage() {
                     className="p-0 font-bold text-title-3 text-white hover:text-white hover:bg-white/10 w-full justify-start text-left"
                     onClick={() => requestSort("id")}
                   >
-                    Sl. No {getSortIcon("id")}
+                    {t("colSlNo", "Sl. No")} {getSortIcon("id")}
                   </Button>
                 </TableHead>
                 <TableHead className="font-bold">
@@ -166,7 +176,7 @@ export default function MoUPage() {
                     className="p-0 font-bold text-title-3 text-white hover:text-white hover:bg-white/10 w-full justify-start text-left"
                     onClick={() => requestSort("name")}
                   >
-                    Name of the MoU {getSortIcon("name")}
+                    {t("colName", "Name of the MoU")} {getSortIcon("name")}
                   </Button>
                 </TableHead>
                 <TableHead className="font-bold w-24">
@@ -175,11 +185,15 @@ export default function MoUPage() {
                     className="p-0 font-bold text-title-3 text-white hover:text-white hover:bg-white/10 w-full justify-start text-left"
                     onClick={() => requestSort("year")}
                   >
-                    Year {getSortIcon("year")}
+                    {t("colYear", "Year")} {getSortIcon("year")}
                   </Button>
                 </TableHead>
-                <TableHead className="font-bold">Brief Overview</TableHead>
-                <TableHead className="font-bold">MoU Partners</TableHead>
+                <TableHead className="font-bold">
+                  {t("colOverview", "Brief Overview")}
+                </TableHead>
+                <TableHead className="font-bold">
+                  {t("colPartners", "MoU Partners")}
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

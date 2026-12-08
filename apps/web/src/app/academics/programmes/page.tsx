@@ -5,8 +5,10 @@ import { ArrowRightCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function ProgrammesPage(): JSX.Element {
+  const { t } = useTranslations("academics");
   const words = [
     "COMPUTING",
     "INTELLIGENCE",
@@ -34,7 +36,7 @@ export default function ProgrammesPage(): JSX.Element {
             animate={{ opacity: 1, x: 0 }}
             className="px-6 py-2 rounded-full bg-main text-white font-bold text-sm tracking-widest uppercase shadow-md"
           >
-            Programmes
+            {t("programmesBadge", "Programmes")}
           </motion.div>
 
           <div className="space-y-2">
@@ -44,13 +46,13 @@ export default function ProgrammesPage(): JSX.Element {
               transition={{ delay: 0.1 }}
               className="text-lg md:text-xl font-bold text-primary uppercase tracking-widest"
             >
-              Academic Excellence
+              {t("academicExcellence", "Academic Excellence")}
             </motion.h2>
 
             <h1 className="text-5xl md:text-7xl font-black text-primary dark:text-white leading-[0.9] tracking-tight">
-              SHAPING THE <br />
+              {t("shapingFuture", "SHAPING THE")} <br />
               <span className="relative inline-block text-primary dark:text-white">
-                FUTURE OF
+                {t("futureOf", "FUTURE OF")}
               </span>
             </h1>
 
@@ -79,9 +81,10 @@ export default function ProgrammesPage(): JSX.Element {
             transition={{ delay: 0.3 }}
             className="text-lg text-primary dark:text-gray-200 font-medium leading-relaxed max-w-xl border-l-4 border-main pl-6"
           >
-            At IIIT Dharwad, we move beyond traditional engineering. We fuse
-            technology with design and liberal arts to cultivate flexible,
-            innovative thinkers ready to lead in a connected world.
+            {t(
+              "programmesIntro",
+              "At IIIT Dharwad, we move beyond traditional engineering. We fuse technology with design and liberal arts to cultivate flexible, innovative thinkers ready to lead in a connected world."
+            )}
           </motion.p>
         </div>
 

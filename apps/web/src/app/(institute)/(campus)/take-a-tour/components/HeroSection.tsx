@@ -1,4 +1,9 @@
+"use client";
+
+import { useTranslations } from "@/i18n/language-provider";
+
 const HeroSection = () => {
+  const { t } = useTranslations("campusTour");
   return (
     <section className="relative">
       {/* Hero Image */}
@@ -14,14 +19,19 @@ const HeroSection = () => {
         <div className="absolute inset-0 flex items-end">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-16 w-full">
             <p className="text-primary-foreground/80 uppercase tracking-[0.3em] text-sm mb-3">
-              Indian Institute of Information Technology Dharwad
+              {t(
+                "instituteName",
+                "Indian Institute of Information Technology Dharwad"
+              )}
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-primary-foreground mb-4">
-              Campus Tour
+              {t("title", "Campus Tour")}
             </h1>
             <p className="text-primary-foreground/90 text-lg md:text-xl max-w-2xl leading-relaxed">
-              A 60-acre modern campus designed for innovation, research, and
-              holistic student development
+              {t(
+                "subtitle",
+                "A 60-acre modern campus designed for innovation, research, and holistic student development"
+              )}
             </p>
           </div>
         </div>

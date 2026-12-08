@@ -20,6 +20,7 @@ import PlacementCard from "./placement-card";
 import ModernSocialMediaGrid from "./social-media";
 import VideoPlayer from "./video-player";
 import MediaCard from "./media-card";
+import T from "@/components/t";
 import TendersUpdatesSection from "./tenders-updates"; // Force recompile
 
 export default async function InfoSection(): Promise<JSX.Element> {
@@ -132,29 +133,26 @@ export default async function InfoSection(): Promise<JSX.Element> {
             <div className="flex-1 z-10 relative">
               <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#193654]/5 text-[#193654] font-bold text-[10px] sm:text-[11px] mb-4 sm:mb-8 border border-[#193654]/15 uppercase tracking-widest shadow-xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#193654] animate-pulse"></span>
-                Institute of National Importance
+                <T k="homeSections.about.badge" />
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[46px] leading-tight font-black text-[#193654] mb-3 sm:mb-4 md:mb-6 tracking-tight drop-shadow-xs">
-                About IIIT Dharwad
+                <T k="homeSections.about.title" />
               </h2>
               <p className="text-gray-600 leading-relaxed text-sm sm:text-[15px] md:text-[17px] mb-5 sm:mb-6 md:mb-8 max-w-3xl font-medium">
-                Established under the Indian Institutes of Information
-                Technology (PPP) Act 2017, IIIT Dharwad is committed to
-                excellence in technology education and research, nurturing the
-                next generation of innovators.
+                <T k="homeSections.about.description" />
               </p>
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
                 <Link
                   href="/about"
                   className="w-full sm:w-auto text-center px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-[#193654] hover:bg-[#193654]/90 text-xs sm:text-sm font-bold text-white transition-all shadow-[0_8px_20px_rgba(25,54,84,0.15)] hover:shadow-[0_10px_25px_rgba(25,54,84,0.25)] hover:-translate-y-0.5"
                 >
-                  Explore Institute
+                  <T k="homeSections.about.exploreInstitute" />
                 </Link>
                 <Link
                   href="/director"
                   className="w-full sm:w-auto text-center px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-white hover:bg-gray-50 text-xs sm:text-sm font-bold text-[#193654] transition-all border border-gray-200 shadow-xs hover:shadow-md hover:-translate-y-0.5"
                 >
-                  Vision & Mission
+                  <T k="homeSections.about.visionMission" />
                 </Link>
               </div>
             </div>
@@ -166,7 +164,7 @@ export default async function InfoSection(): Promise<JSX.Element> {
                   2015
                 </p>
                 <p className="text-[9px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-widest relative z-10">
-                  Established
+                  <T k="homeSections.about.established" />
                 </p>
               </div>
 
@@ -179,16 +177,16 @@ export default async function InfoSection(): Promise<JSX.Element> {
                     <IconMapPin size={18} className="text-white" />
                   </div>
                   <p className="text-[9px] sm:text-[10px] font-bold text-white/50 uppercase tracking-widest">
-                    Location
+                    <T k="homeSections.about.location" />
                   </p>
                 </div>
 
                 <div className="relative z-10 mt-auto">
                   <p className="text-lg sm:text-[22px] font-black text-white leading-tight drop-shadow-md">
-                    Dharwad
+                    <T k="homeSections.about.city" />
                   </p>
                   <p className="text-xs sm:text-[13px] font-medium text-white/80">
-                    Karnataka, India
+                    <T k="homeSections.about.state" />
                   </p>
                 </div>
               </div>
@@ -197,7 +195,7 @@ export default async function InfoSection(): Promise<JSX.Element> {
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-[#193654] transition-colors shadow-xs" />
                   <p className="text-[11px] sm:text-[12px] font-bold text-gray-400 uppercase tracking-widest">
-                    Academic Programs
+                    <T k="homeSections.about.programs" />
                   </p>
                 </div>
                 <div className="flex justify-between items-center gap-2 sm:gap-3">
@@ -238,7 +236,7 @@ export default async function InfoSection(): Promise<JSX.Element> {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <div className="absolute bottom-4 left-4 right-4 flex items-end opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0">
                   <div className="bg-white/95 backdrop-blur-md px-4 py-2 rounded-xl text-[13px] font-black text-[#193654] shadow-lg border border-white/20">
-                    Prof. S. R. Mahadeva Prasanna
+                    <T k="homeSections.director.name" />
                   </div>
                 </div>
               </div>
@@ -251,13 +249,11 @@ export default async function InfoSection(): Promise<JSX.Element> {
                 <div className="inline-flex items-center gap-3 mb-4 xl:mb-3 relative z-10">
                   <div className="w-1.5 h-6 bg-[#193654] rounded-full" />
                   <h3 className="text-[22px] xl:text-[20px] font-black text-[#193654] tracking-tight">
-                    Director's Message
+                    <T k="homeSections.director.title" />
                   </h3>
                 </div>
                 <p className="text-gray-600 leading-relaxed text-[15px] xl:text-[14px] line-clamp-none xl:line-clamp-[7] flex-1 relative z-10 font-medium">
-                  Welcome to IIIT Dharwad - a hub of innovation, learning, and
-                  excellence. We are committed to nurturing future leaders in
-                  technology and research.
+                  <T k="homeSections.director.message" />
                 </p>
                 <div className="mt-8 pt-6 border-t border-gray-100 flex items-center justify-between relative z-10">
                   <div className="flex gap-3">
@@ -286,7 +282,7 @@ export default async function InfoSection(): Promise<JSX.Element> {
                     href="/director"
                     className="text-[14px] font-bold text-[#193654] hover:text-[#193654]/75 transition-colors flex items-center gap-1.5 group/link"
                   >
-                    Read Full Message{" "}
+                    <T k="homeSections.director.readFull" />{" "}
                     <IconArrowUpRight
                       size={18}
                       className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform"
@@ -319,7 +315,7 @@ export default async function InfoSection(): Promise<JSX.Element> {
                   <div className="relative pb-4 flex items-center gap-2 text-[#193654]">
                     <IconFileText size={18} className="text-[#193654]" />
                     <span className="text-[16px] xl:text-[14.5px] font-bold tracking-wide whitespace-nowrap">
-                      Tenders
+                      <T k="homeSections.tenders.title" />
                     </span>
                     <div className="absolute bottom-0 left-0 w-full h-[3px] bg-[#193654] rounded-t-full" />
                   </div>
@@ -339,12 +335,11 @@ export default async function InfoSection(): Promise<JSX.Element> {
           <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
             <div className="flex-1">
               <h2 className="text-2xl font-bold text-[#193654] mb-2">
-                Connect With Us
+                <T k="homeSections.connect.title" />
               </h2>
               <div className="h-0.5 w-12 bg-[#193654] rounded-full mb-2"></div>
               <p className="text-lg text-gray-600 leading-relaxed">
-                Stay updated with the latest news, events, and innovations from
-                IIIT Dharwad.
+                <T k="homeSections.connect.description" />
               </p>
             </div>
             <div className="md:flex-shrink-0">
@@ -374,7 +369,7 @@ export default async function InfoSection(): Promise<JSX.Element> {
             </div>
             <div>
               <h2 className="text-lg md:text-xl font-bold text-[#193654]">
-                Latest News & Events
+                <T k="homeSections.news.latestTitle" />
               </h2>
               <div className="h-0.5 w-12 bg-[#193654] rounded-full mt-1.5"></div>
             </div>
@@ -382,7 +377,9 @@ export default async function InfoSection(): Promise<JSX.Element> {
           {latestEvents.length > 0 ? (
             <EventsSection events={latestEvents} />
           ) : (
-            <p className="text-sm text-gray-600">No latest events right now.</p>
+            <p className="text-sm text-gray-600">
+              <T k="homeSections.news.noLatest" />
+            </p>
           )}
         </div>
 
@@ -407,7 +404,7 @@ export default async function InfoSection(): Promise<JSX.Element> {
             </div>
             <div>
               <h2 className="text-lg md:text-xl font-bold text-[#193654]">
-                Upcoming Events
+                <T k="homeSections.news.upcomingTitle" />
               </h2>
               <div className="h-0.5 w-12 bg-[#193654] rounded-full mt-1.5"></div>
             </div>
@@ -417,7 +414,7 @@ export default async function InfoSection(): Promise<JSX.Element> {
             <EventsSection events={upcomingEvents} />
           ) : (
             <p className="text-sm text-gray-600">
-              No upcoming events right now.
+              <T k="homeSections.news.noUpcoming" />
             </p>
           )}
         </div>
@@ -435,18 +432,16 @@ export default async function InfoSection(): Promise<JSX.Element> {
 
           <div className="flex-1 flex flex-col justify-center">
             <h3 className="text-lg font-bold text-[#193654] mb-3 group-hover:text-[#193654]/80 transition-colors duration-300">
-              Explore Our Campus
+              <T k="homeSections.campus.title" />
             </h3>
             <p className="text-base text-gray-600 leading-relaxed mb-6">
-              Take a virtual tour of IIIT Dharwad and explore our
-              state-of-the-art infrastructure, academic facilities, and vibrant
-              campus life.
+              <T k="homeSections.campus.description" />
             </p>
             <Link
               href="/about"
               className="inline-flex items-center gap-2 text-sm font-bold text-[#193654] hover:text-[#193654]/80 transition-colors duration-300"
             >
-              Learn more about the institute
+              <T k="homeSections.campus.learnMore" />
               <IconArrowUpRight size={18} />
             </Link>
           </div>

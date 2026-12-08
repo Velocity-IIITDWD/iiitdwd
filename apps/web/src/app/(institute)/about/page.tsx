@@ -6,8 +6,10 @@ import Image from "next/image";
 import Link from "next/link";
 import DetailSection from "./details-section";
 import VisionMissionValues from "./vision-mission-values";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function AboutPage() {
+  const { t } = useTranslations("about");
   return (
     <main>
       <div className="w-full relative h-[60vh] py-16 flex items-end">
@@ -22,13 +24,15 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/30" />
 
         <div className="z-[2] w-[87.5vw] max-w-[1680px] mx-auto flex flex-col gap-3 text-white">
-          <SectionHeading reverse title="About Us" free />
+          <SectionHeading reverse title={t("badge", "About Us")} free />
           <div className="font-semibold text-main-title">
-            Shaping the Future of Technology
+            {t("heroTitle", "Shaping the Future of Technology")}
           </div>
           <div className="text-title-1 font-medium text-slate-200">
-            Empowering the next generation of innovators and leaders in
-            Information Technology.
+            {t(
+              "heroSubtitle",
+              "Empowering the next generation of innovators and leaders in Information Technology."
+            )}
           </div>
         </div>
       </div>
@@ -37,15 +41,17 @@ export default function AboutPage() {
         <div className="w-[87.5vw] max-w-[1680px] mx-auto">
           <nav className="flex items-center text-title-3">
             <Link href="/" className="text-gray-700 hover:text-gray-900">
-              Home
+              {t("breadcrumbHome", "Home")}
             </Link>
             <div className="flex items-center">
               <ChevronRight className="h-4 w-4 mx-1 text-gray-400" />
               <span className="text-gray-700 hover:text-gray-900">
-                Institute
+                {t("breadcrumbInstitute", "Institute")}
               </span>
               <ChevronRight className="h-4 w-4 mx-1 text-gray-400" />
-              <span className="text-main">About Us</span>
+              <span className="text-main">
+                {t("breadcrumbAbout", "About Us")}
+              </span>
             </div>
           </nav>
         </div>

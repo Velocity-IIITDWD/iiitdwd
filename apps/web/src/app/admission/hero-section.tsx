@@ -1,5 +1,8 @@
+"use client";
+
 import SectionHeading from "@/components/layout/section-heading";
 import Link from "next/link";
+import { useTranslations } from "@/i18n/language-provider";
 
 interface jumpLinksProps {
   title: string;
@@ -20,16 +23,23 @@ const JumpLink = (props: jumpLinksProps) => {
 };
 
 export default function HeroSection() {
+  const { t } = useTranslations("admission");
   return (
     <div className="z-[2] w-[87.5vw] max-w-[1680px] mx-auto text-center h-full items-center justify-center flex flex-col gap-3 text-white">
-      <SectionHeading className="w-fit" reverse title="About Us" free />
+      <SectionHeading
+        className="w-fit"
+        reverse
+        title={t("heroHeading", "Admissions")}
+        free
+      />
       <div className="font-bold text-main-title max-w-5xl text-center">
-        See Where One Small Step Can Take You
+        {t("heroTitle", "Admissions at IIIT Dharwad")}
       </div>
       <div className="text-title-2 font-medium max-w-4xl text-white">
-        We&apos;re here to help you learn more about becoming a Boilermaker —
-        from admissions and exploring majors and programs to finding information
-        about tuition reviews. Every part of the process is explained.
+        {t(
+          "heroSubtitle",
+          "Discover undergraduate, postgraduate, and doctoral programmes designed for future technology leaders."
+        )}
       </div>
 
       {/* <div className="flex gap-10 max-md:flex-col w-full mt-10 items-center">

@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Page from "./faq";
+import FaqHeading from "./faq-heading";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -9,9 +10,7 @@ export default function faq() {
   return (
     <div>
       <br />
-      <h1 className="text-dwd-primary text-3xl text-bold text-center  font-roboto">
-        Frequently Asked Questions
-      </h1>
+      <FaqHeading />
 
       <div className="w-4/5 center mx-auto my-10">
         <Page

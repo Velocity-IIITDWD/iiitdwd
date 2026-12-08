@@ -3,6 +3,7 @@
 import { ReactNode } from "@tabler/icons-react/dist/esm/types";
 import { Building2, IndianRupee, TrendingUp, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage, useTranslations } from "@/i18n/language-provider";
 
 const stats = [
   {
@@ -77,6 +78,7 @@ function StatCard({
 }) {
   const Icon = stat.icon;
   const count = useCountUp(stat.value ?? 0, 1800, triggered);
+  const { formatNumber } = useLanguage();
 
   return (
     <div
@@ -89,7 +91,10 @@ function StatCard({
       {/* Icon circle with green dot */}
       <div className="relative mb-3 sm:mb-5">
         <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-gray-100 flex items-center justify-center">
-          <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400" strokeWidth={1.5} />
+          <Icon
+            className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400"
+            strokeWidth={1.5}
+          />
         </div>
         {/* Green live dot */}
         <span className="absolute top-0 right-0 w-2.5 h-2.5 sm:w-3 sm:h-3 bg-green-400 rounded-full border-2 border-white" />
@@ -110,7 +115,7 @@ function StatCard({
           {/* animated count */}
           {stat.value !== null && (
             <span className="text-[#1a2744] font-black text-2xl sm:text-3xl md:text-5xl leading-none tracking-tight">
-              {triggered ? count.toLocaleString() : 0}
+              {formatNumber(triggered ? count : 0)}
             </span>
           )}
           {/* suffix */}
@@ -143,8 +148,15 @@ function StatCard({
 }
 
 export default function StatsSection(): ReactNode {
+  const { t } = useTranslations("home");
   const ref = useRef<HTMLDivElement>(null);
   const [triggered, setTriggered] = useState(false);
+
+  const localizedStats = stats.map(stat => ({
+    ...stat,
+    label: t(`stats.${stat.label}`, stat.label),
+    sub: t(`stats.${stat.sub}`, stat.sub),
+  }));
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -168,13 +180,8 @@ export default function StatsSection(): ReactNode {
         style={{ maxWidth: "80rem" }}
       >
         <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-gray-200">
-          {stats.map((stat, i) => (
-            <StatCard
-              key={stat.label}
-              stat={stat}
-              triggered={triggered}
-              index={i}
-            />
+          {localizedStats.map((stat, i) => (
+            <StatCard key={i} stat={stat} triggered={triggered} index={i} />
           ))}
         </div>
       </div>

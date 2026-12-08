@@ -5,26 +5,28 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function toDateString(date: number) {
+// Pass an Intl locale (e.g. "hi-IN") to localise; defaults keep the
+// existing English format. Times are always shown in Indian Standard Time.
+export function toDateString(date: number, intlLocale = "en-GB") {
   const dateObj = new Date(date);
-  return dateObj.toLocaleString("en-GB", {
+  return dateObj.toLocaleString(intlLocale, {
     day: "2-digit",
     month: "short",
     year: "numeric",
-    timeZone: "IST",
+    timeZone: "Asia/Kolkata",
   });
 }
 
-export function toDateTimeString(date: number) {
+export function toDateTimeString(date: number, intlLocale = "en-GB") {
   const dateObj = new Date(date);
-  return dateObj.toLocaleString("en-GB", {
+  return dateObj.toLocaleString(intlLocale, {
     day: "2-digit",
     month: "short",
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
-    timeZone: "IST",
+    timeZone: "Asia/Kolkata",
   });
 }
 

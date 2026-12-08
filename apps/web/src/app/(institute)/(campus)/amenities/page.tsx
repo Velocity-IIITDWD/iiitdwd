@@ -1,3 +1,5 @@
+"use client";
+
 // pages/amenities.js
 import {
   Card,
@@ -19,19 +21,23 @@ import {
   Utensils,
   Wifi,
 } from "lucide-react";
+import { useTranslations } from "@/i18n/language-provider";
 
 export default function Page() {
+  const { t } = useTranslations("campus");
   return (
     <div className="w-[87.5vw] max-w-[1680px] mx-auto py-8">
       <div className="space-y-6">
         {/* Page Header */}
         <div className="text-center space-y-2 mb-8">
           <h1 className="text-3xl font-bold tracking-tight">
-            Campus Amenities
+            {t("amenitiesTitle", "Campus Amenities")}
           </h1>
           <p className="text-secondary/700  max-w-2xl mx-auto">
-            IIIT Dharwad provides various facilities and amenities to ensure a
-            comfortable and conducive environment for academic excellence
+            {t(
+              "amenitiesSubtitle",
+              "IIIT Dharwad provides various facilities and amenities to ensure a comfortable and conducive environment for academic excellence"
+            )}
           </p>
         </div>
 
@@ -39,19 +45,20 @@ export default function Page() {
         <Tabs defaultValue="academic" className="w-full">
           <TabsList className="grid grid-cols-2 md:grid-cols-4 mb-6 h-fit gap-2">
             <TabsTrigger value="academic" className="flex items-center gap-1">
-              <BookOpen className="h-4 w-4" /> Academic
+              <BookOpen className="h-4 w-4" /> {t("tabAcademic", "Academic")}
             </TabsTrigger>
             <TabsTrigger
               value="residential"
               className="flex items-center gap-1"
             >
-              <Home className="h-4 w-4" /> Residential
+              <Home className="h-4 w-4" /> {t("tabResidential", "Residential")}
             </TabsTrigger>
             <TabsTrigger value="dining" className="flex items-center gap-1">
-              <Utensils className="h-4 w-4" /> Dining
+              <Utensils className="h-4 w-4" /> {t("tabDining", "Dining")}
             </TabsTrigger>
             <TabsTrigger value="other" className="flex items-center gap-1">
-              <CreditCard className="h-4 w-4" /> Other Facilities
+              <CreditCard className="h-4 w-4" />{" "}
+              {t("tabOther", "Other Facilities")}
             </TabsTrigger>
           </TabsList>
 
@@ -61,10 +68,10 @@ export default function Page() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Library className="w-4 text-primary" />
-                  Library
+                  {t("libraryTitle", "Library")}
                 </CardTitle>
                 <CardDescription>
-                  Central Library and Digital Resources
+                  {t("libraryDesc", "Central Library and Digital Resources")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6 text-title-3 font-medium">

@@ -11,6 +11,7 @@ import {
 import Data from "@/data/alumni.json";
 import { Review } from "@/types/alumni";
 import { useEffect, useState } from "react";
+import { useTranslations } from "@/i18n/language-provider";
 
 const distributeReviews = (reviews: Review[], columns: number) => {
   const distributed: Review[][] = Array.from({ length: columns }, () => []);
@@ -24,6 +25,7 @@ const distributeReviews = (reviews: Review[], columns: number) => {
 };
 
 export default function Page() {
+  const { t } = useTranslations("alumni");
   const [reviews, setReviews] = useState<Review[]>([]);
   const [filteredReviews, setFilteredReviews] = useState<Review[]>([]);
   const [windowWidth, setWindowWidth] = useState(0);
@@ -94,7 +96,10 @@ export default function Page() {
           <div className="flex flex-wrap gap-4 items-center">
             <Input
               type="text"
-              placeholder="Search by name or content..."
+              placeholder={t(
+                "searchPlaceholder",
+                "Search by name or content..."
+              )}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               className="max-w-md"
@@ -102,10 +107,12 @@ export default function Page() {
 
             <Select value={selectedYear} onValueChange={setSelectedYear}>
               <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="Select Year" />
+                <SelectValue placeholder={t("allYears", "All Years")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Years</SelectItem>
+                <SelectItem value="all">
+                  {t("allYears", "All Years")}
+                </SelectItem>
                 {availableYears.map(year => (
                   <SelectItem key={year} value={year.toString()}>
                     {year}

@@ -18,6 +18,7 @@ import {
 import { ExternalLink, FileText, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "@/i18n/language-provider";
 
 export type Jobs = {
   title: string;
@@ -41,6 +42,7 @@ export default function CareersPage({
   Fulldata: Jobs[];
   categories?: { value: string; title: string }[];
 }): JSX.Element {
+  const { t, formatDate } = useTranslations("careers");
   const [updatedJobsData, setUpdatedJobsData] = useState<Jobs[]>(Fulldata);
 
   // ✅ UPDATED SORT LOGIC:
@@ -164,14 +166,16 @@ export default function CareersPage({
     <section className="flex flex-col py-10 h-fit items-center mb-8 w-[87.5vw] max-w-[1680px] mx-auto">
       {/* Filters */}
       <div className="w-full flex flex-col items-end">
-        <h1 className="text-large-title w-full">Careers</h1>
+        <h1 className="text-large-title w-full">{t("title", "Careers")}</h1>
         <div className="flex flex-col max-md:w-full items-center rounded text-main bg-white border lg:flex-row gap-4 w-fit my-2">
           <Select defaultValue="all" onValueChange={setCategory}>
             <SelectTrigger className="rounded-sm w-full self-end border-none shadow-none lg:self-auto">
-              <SelectValue placeholder="Filter by category" />
+              <SelectValue
+                placeholder={t("filterCategory", "Filter by category")}
+              />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All</SelectItem>
+              <SelectItem value="all">{t("all", "All")}</SelectItem>
               {categories.map(cat => (
                 <SelectItem key={cat.value} value={cat.value}>
                   {cat.label}
@@ -189,7 +193,7 @@ export default function CareersPage({
               }
               className="rounded-l-md p-1 px-2 focus:outline-none w-full md:w-auto"
               type="text"
-              placeholder="Search..."
+              placeholder={t("searchPlaceholder", "Search...")}
             />
             <span className="px-2 flex items-center justify-center">
               {searchText ? (
@@ -256,14 +260,14 @@ export default function CareersPage({
                   {job?.lastDate ? (
                     <div className="space-y-1">
                       <div className="font-medium">
-                        {new Date(job.lastDate).toLocaleDateString("en-US", {
+                        {formatDate(job.lastDate, {
                           month: "short",
                           day: "numeric",
                           year: "numeric",
                         })}
                       </div>
                       <div className="text-xs text-gray-600">
-                        {new Date(job.lastDate).toLocaleTimeString("en-US", {
+                        {formatDate(job.lastDate, {
                           hour: "2-digit",
                           minute: "2-digit",
                           hour12: true,

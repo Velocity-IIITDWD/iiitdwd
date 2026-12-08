@@ -8,6 +8,8 @@ import {
   IconArrowUpRight,
 } from "@tabler/icons-react";
 import VideoPlayer from "./video-player";
+import T from "@/components/t";
+import { useLanguage } from "@/i18n/language-provider";
 
 interface MediaCardProps {
   convocationLink: string;
@@ -20,6 +22,7 @@ export default function MediaCard({
   convocationEmbed,
   orientationLink,
 }: MediaCardProps): JSX.Element {
+  const { t } = useLanguage();
   const [activeMedia, setActiveMedia] = useState<"convocation" | "induction">(
     "convocation"
   );
@@ -38,7 +41,9 @@ export default function MediaCard({
             }`}
           >
             <IconSchool size={15} />
-            <span>Convocation</span>
+            <span>
+              <T k="homeSections.media.convocation" />
+            </span>
           </button>
 
           <button
@@ -50,12 +55,14 @@ export default function MediaCard({
             }`}
           >
             <IconUsers size={15} />
-            <span>Induction</span>
+            <span>
+              <T k="homeSections.media.induction" />
+            </span>
           </button>
         </div>
 
         <span className="text-[10px] uppercase font-bold tracking-widest text-gray-400 hidden sm:inline-block">
-          Video
+          <T k="homeSections.media.video" />
         </span>
       </div>
 
@@ -80,17 +87,19 @@ export default function MediaCard({
         <div className="flex items-center justify-between gap-2 mb-1">
           <h4 className="text-sm font-bold text-[#193654] truncate">
             {activeMedia === "convocation"
-              ? "Convocation Ceremony Address"
-              : "Induction & Orientation 2025"}
+              ? t("homeSections.media.convocationTitle")
+              : t("homeSections.media.inductionTitle")}
           </h4>
           <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#193654]/70 px-2 py-0.5 rounded bg-[#193654]/5 shrink-0">
-            {activeMedia === "convocation" ? "Keynote" : "Campus Reel"}
+            {activeMedia === "convocation"
+              ? t("homeSections.media.keynote")
+              : t("homeSections.media.campusReel")}
           </span>
         </div>
         <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed mb-3">
           {activeMedia === "convocation"
-            ? "Annual convocation address celebrating graduate milestones and technological achievements."
-            : "Highlights and orientation welcoming the incoming undergraduate batch to IIIT Dharwad."}
+            ? t("homeSections.media.convocationDescription")
+            : t("homeSections.media.inductionDescription")}
         </p>
         <a
           href={
@@ -100,7 +109,9 @@ export default function MediaCard({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-bold text-[#193654] hover:underline"
         >
-          <span>Watch Full Video</span>
+          <span>
+            <T k="homeSections.media.watchFull" />
+          </span>
           <IconArrowUpRight size={14} />
         </a>
       </div>
