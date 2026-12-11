@@ -16,6 +16,15 @@ import { useEffect, useState } from "react";
 import LanguageSwitcher from "./language-switcher";
 import { useTranslations } from "@/i18n/language-provider";
 
+const isStaticAssetHref = (href?: string): boolean =>
+  Boolean(
+    href &&
+      (href.startsWith("/images/") ||
+        href.startsWith("/docs/") ||
+        /\.(pdf|jpe?g|png|webp|gif|svg|docx?|xlsx?)$/i.test(href) ||
+        /^https?:\/\//i.test(href))
+  );
+
 export default function MobileHeader({
   toggleMenu,
 }: {
@@ -89,31 +98,74 @@ export default function MobileHeader({
                               <CollapsibleContent className="">
                                 <div className="flex flex-col">
                                   {subItem.items!.map(
-                                    (thirdItem, thirdIndex) => (
-                                      <Link
-                                        key={`level3-${thirdIndex}`}
-                                        href={thirdItem.href}
-                                        className="py-2 pl-12 text-primary border-l-2 hover:border-primary hover:bg-secondary/50"
-                                        onClick={() => {
-                                          toggleMenu();
-                                          trackEvent({
-                                            action: "click",
-                                            category: "navigation",
-                                            label: `link_${thirdItem.title}`,
-                                          });
-                                        }}
-                                      >
-                                        {tEntry(
-                                          "nav",
-                                          thirdItem.title,
-                                          thirdItem.title
-                                        )}
-                                      </Link>
-                                    )
+                                    (thirdItem, thirdIndex) =>
+                                      isStaticAssetHref(thirdItem.href) ? (
+                                        <a
+                                          key={`level3-${thirdIndex}`}
+                                          href={thirdItem.href}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="py-2 pl-12 text-primary border-l-2 hover:border-primary hover:bg-secondary/50"
+                                          onClick={() => {
+                                            toggleMenu();
+                                            trackEvent({
+                                              action: "click",
+                                              category: "navigation",
+                                              label: `link_${thirdItem.title}`,
+                                            });
+                                          }}
+                                        >
+                                          {tEntry(
+                                            "nav",
+                                            thirdItem.title,
+                                            thirdItem.title
+                                          )}
+                                        </a>
+                                      ) : (
+                                        <Link
+                                          key={`level3-${thirdIndex}`}
+                                          href={thirdItem.href}
+                                          className="py-2 pl-12 text-primary border-l-2 hover:border-primary hover:bg-secondary/50"
+                                          onClick={() => {
+                                            toggleMenu();
+                                            trackEvent({
+                                              action: "click",
+                                              category: "navigation",
+                                              label: `link_${thirdItem.title}`,
+                                            });
+                                          }}
+                                        >
+                                          {tEntry(
+                                            "nav",
+                                            thirdItem.title,
+                                            thirdItem.title
+                                          )}
+                                        </Link>
+                                      )
                                   )}
                                 </div>
                               </CollapsibleContent>
                             </Collapsible>
+                          );
+                        } else if (isStaticAssetHref(subItem.href)) {
+                          return (
+                            <a
+                              key={`level2-simple-${subIndex}`}
+                              href={subItem.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="py-2 pl-6 border-l-2 hover:border-primary hover:bg-secondary/50 -left-1 text-primary"
+                              onClick={() => {
+                                toggleMenu();
+                                trackEvent({
+                                  action: "click",
+                                  category: "mobile_navigation" as any,
+                                  label: `link_${subItem.title}`,
+                                });
+                              }}
+                            >
+                              {tEntry("nav", subItem.title, subItem.title)}
+                            </a>
                           );
                         } else {
                           return (
@@ -149,20 +201,39 @@ export default function MobileHeader({
                 transition={{ delay: index * 0.05 }}
                 className="border-b border-gray-100"
               >
-                <Link
-                  href={item.href}
-                  className="flex items-center w-full py-3 px-2 text-left font-medium text-primary hover:bg-gray-50 rounded-md"
-                  onClick={() => {
-                    toggleMenu();
-                    trackEvent({
-                      action: "click",
-                      category: "mobile_navigation" as any,
-                      label: `link_${item.title}`,
-                    });
-                  }}
-                >
-                  {tEntry("nav", item.title, item.title)}
-                </Link>
+                {isStaticAssetHref(item.href) ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center w-full py-3 px-2 text-left font-medium text-primary hover:bg-gray-50 rounded-md"
+                    onClick={() => {
+                      toggleMenu();
+                      trackEvent({
+                        action: "click",
+                        category: "mobile_navigation" as any,
+                        label: `link_${item.title}`,
+                      });
+                    }}
+                  >
+                    {tEntry("nav", item.title, item.title)}
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className="flex items-center w-full py-3 px-2 text-left font-medium text-primary hover:bg-gray-50 rounded-md"
+                    onClick={() => {
+                      toggleMenu();
+                      trackEvent({
+                        action: "click",
+                        category: "mobile_navigation" as any,
+                        label: `link_${item.title}`,
+                      });
+                    }}
+                  >
+                    {tEntry("nav", item.title, item.title)}
+                  </Link>
+                )}
               </motion.div>
             );
           }
