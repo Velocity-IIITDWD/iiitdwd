@@ -178,6 +178,10 @@ const navigationData: NavigationItem[] = [
         title: "Reservation Policy",
         href: "/reservation-policy",
       },
+      {
+        title: "Bharatiya Bhashayen aur Viksit Bharat 2026",
+        href: "/images/Bharatiya_Bhashayen.jpeg",
+      },
     ],
   },
   {
