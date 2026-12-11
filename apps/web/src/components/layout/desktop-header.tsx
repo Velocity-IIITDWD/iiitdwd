@@ -23,6 +23,15 @@ interface NavigationSection {
   items: NavigationItem[];
 }
 
+const isStaticAssetHref = (href?: string): boolean =>
+  Boolean(
+    href &&
+      (href.startsWith("/images/") ||
+        href.startsWith("/docs/") ||
+        /\.(pdf|jpe?g|png|webp|gif|svg|docx?|xlsx?)$/i.test(href) ||
+        /^https?:\/\//i.test(href))
+  );
+
 export default function DesktopHeader(): JSX.Element {
   const { t, tEntry } = useTranslations();
   const { query } = useKBar();
@@ -112,13 +121,25 @@ export default function DesktopHeader(): JSX.Element {
               })
             }
           >
-            <Link
-              href={item.href!}
-              className="hover:bg-primary hover:text-white transition-all duration-150 ease-out block hover:border-primary"
-              onMouseEnter={() => handleMouseEnter(parentMenuTitle)}
-            >
-              {tEntry("nav", item.title, item.title)}
-            </Link>
+            {isStaticAssetHref(item.href) ? (
+              <a
+                href={item.href!}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:bg-primary hover:text-white transition-all duration-150 ease-out block hover:border-primary"
+                onMouseEnter={() => handleMouseEnter(parentMenuTitle)}
+              >
+                {tEntry("nav", item.title, item.title)}
+              </a>
+            ) : (
+              <Link
+                href={item.href!}
+                className="hover:bg-primary hover:text-white transition-all duration-150 ease-out block hover:border-primary"
+                onMouseEnter={() => handleMouseEnter(parentMenuTitle)}
+              >
+                {tEntry("nav", item.title, item.title)}
+              </Link>
+            )}
           </MenubarItem>
         );
       }
@@ -283,12 +304,23 @@ export default function DesktopHeader(): JSX.Element {
               }
             >
               {item?.href ? (
-                <Link
-                  href={item.href}
-                  className="block font-bold text-[14.7px] leading-tight text-gray-900 px-3 py-1.5"
-                >
-                  {tEntry("nav", item.title, item.title)}
-                </Link>
+                isStaticAssetHref(item.href) ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block font-bold text-[14.7px] leading-tight text-gray-900 px-3 py-1.5"
+                  >
+                    {tEntry("nav", item.title, item.title)}
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className="block font-bold text-[14.7px] leading-tight text-gray-900 px-3 py-1.5"
+                  >
+                    {tEntry("nav", item.title, item.title)}
+                  </Link>
+                )
               ) : (
                 tEntry("nav", item.title, item.title)
               )}
