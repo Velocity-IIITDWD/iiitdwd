@@ -1,47 +1,22 @@
 "use client";
+import {
+  ListSection,
+  NoticeList,
+  NoticeRow,
+  SearchBox,
+  selectClassName,
+} from "@/components/listing/notice-list";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { MoU, mouData } from "@/data/mou";
-import { ArrowUpDown, Filter, Search } from "lucide-react";
+import { mouData } from "@/data/mou";
 import { useState } from "react";
 import { useTranslations } from "@/i18n/language-provider";
 
 export default function MoUPage() {
   const { t } = useTranslations("mou");
+  const { t: tList } = useTranslations("listing");
   const [searchTerm, setSearchTerm] = useState("");
   const [yearFilter, setYearFilter] = useState<string>("");
-  const [sortConfig, setSortConfig] = useState<{
-    key: keyof MoU | null;
-    direction: "ascending" | "descending";
-  }>({
-    key: null,
-    direction: "ascending",
-  });
+  const [sortBy, setSortBy] = useState<"id" | "newest" | "name">("id");
 
   // Filter and sort data
   const filteredData = mouData.filter(mou => {
@@ -62,191 +37,92 @@ export default function MoUPage() {
   });
 
   const sortedData = [...filteredData].sort((a, b) => {
-    if (!sortConfig.key) return 0;
-
-    if (sortConfig.key === "id") {
-      return sortConfig.direction === "ascending" ? a.id - b.id : b.id - a.id;
-    }
-
-    if (sortConfig.key === "year") {
-      return sortConfig.direction === "ascending"
-        ? a.year - b.year
-        : b.year - a.year;
-    }
-
-    const aValue = a[sortConfig.key] as string;
-    const bValue = b[sortConfig.key] as string;
-
-    if (sortConfig.direction === "ascending") {
-      return aValue.localeCompare(bValue);
-    } else {
-      return bValue.localeCompare(aValue);
-    }
+    if (sortBy === "newest") return b.year - a.year || a.id - b.id;
+    if (sortBy === "name") return a.name.localeCompare(b.name);
+    return a.id - b.id;
   });
 
   const uniqueYears = Array.from(new Set(mouData.map(mou => mou.year))).sort();
 
-  const requestSort = (key: keyof MoU) => {
-    let direction: "ascending" | "descending" = "ascending";
-    if (sortConfig.key === key && sortConfig.direction === "ascending") {
-      direction = "descending";
-    }
-    setSortConfig({ key, direction });
-  };
-
-  const getSortIcon = (key: keyof MoU) => {
-    if (sortConfig.key !== key) {
-      return <ArrowUpDown className="ml-2 h-4 w-4" />;
-    }
-    return sortConfig.direction === "ascending" ? (
-      <ArrowUpDown className="ml-2 h-4 w-4 text-blue-500" />
-    ) : (
-      <ArrowUpDown className="ml-2 h-4 w-4 text-blue-500 transform rotate-180" />
-    );
-  };
-
   return (
-    <div className="max-w-[1680px] w-[87.5vw] mx-auto py-8 px-4">
-      <Card className="mb-8">
-        <CardHeader className="text-main">
-          <CardTitle className="text-large-title font-bold">
-            {t("title", "IIIT Dharwad - Memorandum of Understanding")}
-          </CardTitle>
-          <CardDescription className="text-gray-500 text-title-3 text-lg">
-            {t(
-              "subtitle",
-              "Collaborative partnerships for academic and research excellence"
-            )}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="pt-6">
-          <div className="flex flex-col md:flex-row gap-4 mb-6">
-            <div className="flex items-center relative w-full md:w-2/3">
-              <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-              <Input
-                placeholder={t(
-                  "searchPlaceholder",
-                  "Search by name, partner or overview..."
-                )}
-                value={searchTerm}
-                onChange={e => setSearchTerm(e.target.value)}
-                className="pl-10 border-main"
-              />
-            </div>
-            <div className="flex items-center gap-2 w-full md:w-1/3">
-              <Filter className="h-4 w-4 text-gray-400" />
-              <Select value={yearFilter} onValueChange={setYearFilter}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder={t("filterYear", "Filter by year")} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">
-                    {t("allYears", "All Years")}
-                  </SelectItem>
-                  {uniqueYears.map(year => (
-                    <SelectItem key={year} value={String(year)}>
-                      {year}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
+    <ListSection>
+      <div>
+        <h1 className="text-large-title font-bold text-main">
+          {t("title", "IIIT Dharwad - Memorandum of Understanding")}
+        </h1>
+        <p className="mt-1 text-gray-600">
+          {t(
+            "subtitle",
+            "Collaborative partnerships for academic and research excellence"
+          )}
+        </p>
+      </div>
 
-          <Table>
-            <TableCaption className="!text-callout text-main">
-              Displaying {sortedData.length} of {mouData.length} MoUs
-              {(searchTerm || (yearFilter && yearFilter !== "all")) &&
-                " (filtered)"}
-            </TableCaption>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="font-bold w-16">
-                  <Button
-                    variant="ghost"
-                    className="p-0 font-bold text-title-3 text-white hover:text-white hover:bg-white/10 w-full justify-start text-left"
-                    onClick={() => requestSort("id")}
-                  >
-                    {t("colSlNo", "Sl. No")} {getSortIcon("id")}
-                  </Button>
-                </TableHead>
-                <TableHead className="font-bold">
-                  <Button
-                    variant="ghost"
-                    className="p-0 font-bold text-title-3 text-white hover:text-white hover:bg-white/10 w-full justify-start text-left"
-                    onClick={() => requestSort("name")}
-                  >
-                    {t("colName", "Name of the MoU")} {getSortIcon("name")}
-                  </Button>
-                </TableHead>
-                <TableHead className="font-bold w-24">
-                  <Button
-                    variant="ghost"
-                    className="p-0 font-bold text-title-3 text-white hover:text-white hover:bg-white/10 w-full justify-start text-left"
-                    onClick={() => requestSort("year")}
-                  >
-                    {t("colYear", "Year")} {getSortIcon("year")}
-                  </Button>
-                </TableHead>
-                <TableHead className="font-bold">
-                  {t("colOverview", "Brief Overview")}
-                </TableHead>
-                <TableHead className="font-bold">
-                  {t("colPartners", "MoU Partners")}
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {sortedData.length > 0 ? (
-                sortedData.map(mou => (
-                  <TableRow key={mou.id} className="hover:bg-slate-50">
-                    <TableCell className="font-medium">{mou.id}</TableCell>
-                    <TableCell className="font-medium">{mou.name}</TableCell>
-                    <TableCell>{mou.year}</TableCell>
-                    <TableCell className="max-w-md">
-                      {mou.overview !== "Not provided" ? (
-                        <p className="line-clamp-3 text-sm text-gray-700">
-                          {mou.overview}
-                        </p>
-                      ) : (
-                        <span className="text-sm text-gray-500 italic">
-                          Not available
-                        </span>
-                      )}
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex flex-wrap gap-1">
-                        {mou.partners.map((partner, idx) => (
-                          <Badge
-                            key={idx}
-                            variant="outline"
-                            className="bg-blue-50 text-blue-800 border-blue-200"
-                          >
-                            {partner}
-                          </Badge>
-                        ))}
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell
-                    colSpan={5}
-                    className="text-center py-8 text-gray-500"
-                  >
-                    No MoUs found matching your search criteria
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </CardContent>
-        <CardFooter className="flex justify-between text-sm text-gray-500 pt-2 pb-4 px-6 border-t">
-          <p>Last updated: April 2025</p>
-          <p>© IIIT Dharwad</p>
-        </CardFooter>
-      </Card>
-    </div>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <SearchBox
+          value={searchTerm}
+          onChange={setSearchTerm}
+          placeholder={t(
+            "searchPlaceholder",
+            "Search by name, partner or overview..."
+          )}
+        />
+        <div className="flex gap-2">
+          <select
+            value={yearFilter}
+            onChange={event => setYearFilter(event.target.value)}
+            aria-label={t("filterYear", "Filter by year")}
+            className={`${selectClassName} flex-1`}
+          >
+            <option value="">{t("allYears", "All Years")}</option>
+            {uniqueYears.map(year => (
+              <option key={year} value={String(year)}>
+                {year}
+              </option>
+            ))}
+          </select>
+          <select
+            value={sortBy}
+            onChange={event => setSortBy(event.target.value as typeof sortBy)}
+            aria-label={tList("sortBy", "Sort by")}
+            className={`${selectClassName} flex-1`}
+          >
+            <option value="id">{t("colSlNo", "Sl. No")}</option>
+            <option value="newest">{t("colYear", "Year")}</option>
+            <option value="name">{t("colName", "Name of the MoU")}</option>
+          </select>
+        </div>
+      </div>
+
+      <NoticeList isEmpty={!sortedData.length}>
+        {sortedData.map(mou => (
+          <NoticeRow
+            key={mou.id}
+            number={mou.id}
+            title={mou.name}
+            meta={<span>{mou.year}</span>}
+          >
+            {mou.overview !== "Not provided" && (
+              <p className="text-sm leading-relaxed text-gray-700">
+                {mou.overview}
+              </p>
+            )}
+            <div className="flex flex-wrap gap-1">
+              {mou.partners.map(partner => (
+                <Badge
+                  key={partner}
+                  variant="outline"
+                  className="whitespace-normal border-blue-200 bg-blue-50 text-blue-800"
+                >
+                  {partner}
+                </Badge>
+              ))}
+            </div>
+          </NoticeRow>
+        ))}
+      </NoticeList>
+
+      <p className="text-sm text-gray-500">Last updated: April 2025</p>
+    </ListSection>
   );
 }

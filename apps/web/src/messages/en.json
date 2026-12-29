@@ -353,7 +353,10 @@
     "currentTeam": "Current Team",
     "alumniTeam": "Alumni Contributors"
   },
-  "nav": {},
+  "nav": {
+    "About": "About",
+    "Public Disclosures": "Public Disclosures"
+  },
   "homeHighlights": {
     "common": {
       "eyebrow": "IIIT Dharwad Milestones",
@@ -586,5 +589,24 @@
       "medianCtc": "Median CTC",
       "rate": "Placement Rate"
     }
+  },
+  "listing": {
+    "search": "Search by title or document",
+    "clear": "Clear search",
+    "noResults": "No results found.",
+    "new": "New",
+    "showMore": "Show more ({count} left)",
+    "sortBy": "Sort by",
+    "sortPublished": "Publish date",
+    "sortDeadline": "Deadline",
+    "sortUpdated": "Recently updated",
+    "sortTitle": "Title",
+    "reverse": "Reverse order",
+    "noDeadline": "See tender document",
+    "cancelled": "Cancelled",
+    "published": "Published",
+    "closed": "Closed",
+    "apply": "Apply",
+    "instructions": "Instructions"
   }
 }

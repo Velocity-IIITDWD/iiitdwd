@@ -967,7 +967,7 @@ export default function InformationPage() {
       </div>
 
       {/* Main content area for the table */}
-      <div className="flex-1 p-6">
+      <div className="min-w-0 flex-1 p-4 md:p-6">
         <h1 className="text-3xl font-bold mb-8 text-gray-900">
           {sidebarOptions.find(opt => opt.key === selectedOption)?.name ||
             "Information Details"}

@@ -8,7 +8,11 @@ import {
   MenubarSubTrigger,
   MenubarTrigger,
 } from "@/components/ui/menubar";
-import navigationData from "@/data/navigation";
+import {
+  getMenuSections,
+  NavigationSection,
+  topLevelNavigation,
+} from "@/data/nav-groups";
 import { trackEvent } from "@/lib/ga";
 import { NavigationItem } from "@/types/navigation";
 import { useKBar } from "kbar";
@@ -17,11 +21,6 @@ import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "@/i18n/language-provider";
-
-interface NavigationSection {
-  sectionTitle: string;
-  items: NavigationItem[];
-}
 
 const isStaticAssetHref = (href?: string): boolean =>
   Boolean(
@@ -174,117 +173,13 @@ export default function DesktopHeader(): JSX.Element {
     );
   };
 
-  const getMenuSections = (
-    item: NavigationItem
-  ): NavigationSection[] | null => {
-    if (item.title === "Institute") {
-      const administrationItem = navigationData.find(
-        navItem => navItem.title === "Administration"
-      );
-      const publicDisclosuresItem = navigationData.find(
-        navItem => navItem.title === "Public disclosures"
-      );
-
-      return [
-        {
-          sectionTitle: "About",
-          items: item.items || [],
-        },
-        {
-          sectionTitle: "Administration",
-          items: administrationItem?.items || [],
-        },
-        {
-          sectionTitle: "Public Disclosures",
-          items: publicDisclosuresItem?.items || [],
-        },
-      ];
-    }
-
-    if (item.title === "Academics") {
-      const admissionsItem = navigationData.find(
-        navItem => navItem.title === "Admissions"
-      );
-      return [
-        {
-          sectionTitle: "Academics",
-          items: item.items || [],
-        },
-        {
-          sectionTitle: "Admissions",
-          items: admissionsItem?.items || [],
-        },
-      ];
-    }
-
-    if (item.title === "Student life") {
-      const cgcItem = navigationData.find(
-        navItem => navItem.title === "Career Guidance Cell"
-      );
-      return [
-        {
-          sectionTitle: "Student life",
-          items: item.items || [],
-        },
-        {
-          sectionTitle: "Career Guidance Cell",
-          items: cgcItem?.items || [],
-        },
-      ];
-    }
-
-    if (item.title === "Careers & Tenders") {
-      const facultyCareersItem = navigationData.find(
-        navItem => navItem.title === "Faculty Careers"
-      );
-      const staffCareersItem = navigationData.find(
-        navItem => navItem.title === "Staff Careers"
-      );
-      const phd123Item = navigationData.find(
-        navItem => navItem.title === "PHD/123 Careers"
-      );
-      return [
-        {
-          sectionTitle: "For Faculty",
-          items: facultyCareersItem?.items || [],
-        },
-        {
-          sectionTitle: "For Staff",
-          items: staffCareersItem?.items || [],
-        },
-        {
-          sectionTitle: "For PHD, Mtech, Project Staff, Research Asst.",
-          items: phd123Item?.items || [],
-        },
-        {
-          sectionTitle: "Tenders",
-          items: item.items || [],
-        },
-      ];
-    }
-    return null;
-  };
-
-  const filteredNavigationData = navigationData.filter(item => {
-    return ![
-      "Administration",
-      "Admissions",
-      "Career Guidance Cell",
-      "Staff",
-      "Public disclosures",
-      "Faculty Careers",
-      "Staff Careers",
-      "PHD/123 Careers",
-    ].includes(item.title);
-  });
-
   return (
     <Menubar
       className="border-b max-lg:hidden border-none px-2 flex items-center"
       value={openMenu}
       onValueChange={setOpenMenu}
     >
-      {filteredNavigationData.map((item, index) => {
+      {topLevelNavigation.map((item, index) => {
         const sections = getMenuSections(item);
 
         return (
