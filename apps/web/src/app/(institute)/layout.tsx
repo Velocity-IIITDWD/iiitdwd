@@ -50,13 +50,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     pathname
   );
 
+  // Listing pages get a short banner so the list is visible straight away.
+  const isListing = /^\/(careers|tenders)(\/|$)/.test(pathname);
+
   if (disableHero) {
     return <>{children}</>;
   }
 
   return (
     <div className="flex flex-col min-h-screen">
-      <div className="relative w-full h-[60vh]">
+      <div
+        className={`relative w-full ${isListing ? "h-48 md:h-64" : "h-[60vh]"}`}
+      >
         <Image
           src={Campus0}
           alt="National Institute of Technology Karnataka, Surathkal campus entrance"
@@ -65,7 +70,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/30" />
-        <div className="absolute left-0 right-0 bottom-16 w-[87.5vw] max-w-[1680px] mx-auto z-10">
+        <div
+          className={`absolute left-0 right-0 ${isListing ? "bottom-8" : "bottom-16"} w-[87.5vw] max-w-[1680px] mx-auto z-10`}
+        >
           <h1 className="font-semibold text-main-title text-white">
             {currentTitle}
           </h1>

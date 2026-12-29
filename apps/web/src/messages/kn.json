@@ -211,7 +211,9 @@
     "5th Convocation": "5ನೇ ಘಟಿಕೋತ್ಸವ",
     "6th Convocation": "6ನೇ ಘಟಿಕೋತ್ಸವ",
     "7th Convocation": "7ನೇ ಘಟಿಕೋತ್ಸವ",
-    "8th Convocation": "8ನೇ ಘಟಿಕೋತ್ಸವ"
+    "8th Convocation": "8ನೇ ಘಟಿಕೋತ್ಸವ",
+    "About": "ಪರಿಚಯ",
+    "Public Disclosures": "ಸಾರ್ವಜನಿಕ ಬಹಿರಂಗಪಡಿಸುವಿಕೆಗಳು"
   },
   "about": {
     "badge": "ನಮ್ಮ ಬಗ್ಗೆ",
@@ -707,5 +709,24 @@
       "medianCtc": "ಮಧ್ಯಾಂಕ ಸಿಟಿಸಿ",
       "rate": "ಉದ್ಯೋಗ ನಿಯೋಜನೆ ದರ"
     }
+  },
+  "listing": {
+    "search": "ಶೀರ್ಷಿಕೆ ಅಥವಾ ದಾಖಲೆಯಿಂದ ಹುಡುಕಿ",
+    "clear": "ಹುಡುಕಾಟ ಅಳಿಸಿ",
+    "noResults": "ಯಾವುದೇ ಫಲಿತಾಂಶಗಳಿಲ್ಲ.",
+    "new": "ಹೊಸದು",
+    "showMore": "ಇನ್ನಷ್ಟು ತೋರಿಸಿ ({count} ಉಳಿದಿವೆ)",
+    "sortBy": "ವಿಂಗಡಿಸಿ",
+    "sortPublished": "ಪ್ರಕಟಣೆ ದಿನಾಂಕ",
+    "sortDeadline": "ಕೊನೆಯ ದಿನಾಂಕ",
+    "sortUpdated": "ಇತ್ತೀಚೆಗೆ ನವೀಕರಿಸಿದ್ದು",
+    "sortTitle": "ಶೀರ್ಷಿಕೆ",
+    "reverse": "ಕ್ರಮ ಹಿಮ್ಮುಖಗೊಳಿಸಿ",
+    "noDeadline": "ಟೆಂಡರ್ ದಾಖಲೆ ನೋಡಿ",
+    "cancelled": "ರದ್ದುಗೊಂಡಿದೆ",
+    "published": "ಪ್ರಕಟಿತ",
+    "closed": "ಮುಕ್ತಾಯಗೊಂಡಿದೆ",
+    "apply": "ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+    "instructions": "ಸೂಚನೆಗಳು"
   }
 }

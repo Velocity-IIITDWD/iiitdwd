@@ -211,7 +211,9 @@
     "5th Convocation": "पांचवां दीक्षांत समारोह",
     "6th Convocation": "छठा दीक्षांत समारोह",
     "7th Convocation": "सातवां दीक्षांत समारोह",
-    "8th Convocation": "आठवां दीक्षांत समारोह"
+    "8th Convocation": "आठवां दीक्षांत समारोह",
+    "About": "परिचय",
+    "Public Disclosures": "सार्वजनिक प्रकटीकरण"
   },
   "about": {
     "badge": "हमारे बारे में",
@@ -707,5 +709,24 @@
       "medianCtc": "मध्यिका सीटीसी",
       "rate": "प्लेसमेंट दर"
     }
+  },
+  "listing": {
+    "search": "शीर्षक या दस्तावेज़ से खोजें",
+    "clear": "खोज साफ़ करें",
+    "noResults": "कोई परिणाम नहीं मिला।",
+    "new": "नया",
+    "showMore": "और दिखाएँ ({count} शेष)",
+    "sortBy": "क्रमबद्ध करें",
+    "sortPublished": "प्रकाशन तिथि",
+    "sortDeadline": "अंतिम तिथि",
+    "sortUpdated": "हाल में अद्यतन",
+    "sortTitle": "शीर्षक",
+    "reverse": "क्रम उलटें",
+    "noDeadline": "निविदा दस्तावेज़ देखें",
+    "cancelled": "रद्द",
+    "published": "प्रकाशित",
+    "closed": "बंद",
+    "apply": "आवेदन करें",
+    "instructions": "निर्देश"
   }
 }

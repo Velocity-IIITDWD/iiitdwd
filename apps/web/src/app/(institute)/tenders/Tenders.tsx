@@ -1,211 +1,208 @@
 "use client";
 
-import {
-  Tabs as TabData,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
+import { useMemo, useState } from "react";
 
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { cn, toDateString, toDateTimeString } from "@/lib/utils";
-import { Download } from "lucide-react";
-import Link from "next/link";
-
-import { useState } from "react";
-import SortSearch from "./SortSearch";
-import { useTranslations } from "@/i18n/language-provider";
+  ActionLink,
+  FileChip,
+  FileChips,
+  ListSection,
+  NoticeList,
+  NoticeRow,
+  PAGE_SIZE,
+  SearchBox,
+  selectClassName,
+  ShowMore,
+  siteHref,
+} from "@/components/listing/notice-list";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { INTL_LOCALES } from "@/i18n/config";
+import { useTranslations } from "@/i18n/language-provider";
+import { cn, toDateString, toDateTimeString } from "@/lib/utils";
 
 type TendersProps = {
   active: Tender[];
   archive: Tender[];
 };
 
-type TabData = {
-  name: string;
-  data: Tender[];
-};
+type SortKey = "publishDate" | "submissionDeadline" | "updatedAt" | "title";
 
-type TabsContentContentProps = {
-  tabsData: TabData[];
-};
+/** Missing or unparseable dates arrive as NaN (or null after serialisation). */
+const validDate = (value: string | number | null): number | null =>
+  typeof value === "number" && Number.isFinite(value) ? value : null;
 
-// idk a better name sorry
-function TabsContentContent({ tabsData: tabsData }: TabsContentContentProps) {
-  const { t, locale } = useTranslations("tenders");
-  // English keeps the established en-GB format (e.g. "05 Mar 2026").
-  const dateLocale = locale === "en" ? undefined : INTL_LOCALES[locale];
-  return (
-    <>
-      {tabsData.map(({ name, data }) => (
-        <TabsContent value={name} key={name}>
-          <Table>
-            <TableHeader className="bg-main">
-              <TableRow>
-                <TableHead className="text-white">
-                  {t("colNo", "No.")}
-                </TableHead>
-                <TableHead className="text-white">
-                  {t("colDetails", "Details")}
-                </TableHead>
-                <TableHead className="text-center text-white">
-                  {t("colDownload", "Download")}
-                </TableHead>
-                <TableHead className="text-white">
-                  {t("colPublishDate", "Publish Date")}
-                </TableHead>
-                <TableHead className="text-white">
-                  {t("colDeadline", "Submission Deadline")}
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.map((tender, index) => (
-                <TableRow key={index} className="bg-white even:bg-gray-100">
-                  <TableCell>{index + 1}.</TableCell>
-                  <TableCell>
-                    <div className="flex flex-col gap-2">
-                      <span className="text-main text-title-3">
-                        {tender.title}
-                      </span>
-                      <div className="flex gap-x-3 gap-y-2 text-body font-normal flex-wrap">
-                        {tender.documents?.map((doc, index) => (
-                          <span className="inline-block underline" key={index}>
-                            <Link href={doc.link} target="_blank">
-                              {doc.title}
-                            </Link>
-                          </span>
-                        ))}
-                      </div>
-                      <div className="flex gap-3 text-headline font-normal">
-                        {tender.corrections?.map((correction, index) => (
-                          <span
-                            className={cn(
-                              "inline-block",
-                              correction.title.toLowerCase().includes("cancel")
-                                ? "text-red-500"
-                                : "text-green-500"
-                            )}
-                            key={index}
-                          >
-                            {correction.link ? (
-                              <Link
-                                className="underline"
-                                href={correction.link}
-                                target="_blank"
-                              >
-                                {correction.title}
-                              </Link>
-                            ) : (
-                              correction.title
-                            )}
-                            {correction.isNew && (
-                              <span className="text-callout ml-2  px-2 py-1 bg-red-300/50 rounded text-red-500 animate-blink ">
-                                New
-                              </span>
-                            )}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-center">
-                    {tender.link && (
-                      <span className="inline-block">
-                        <Link
-                          href={`https://iiitdwd.ac.in${tender.link}`}
-                          target="_blank"
-                        >
-                          <Download className="text-dwd-secondary1" />
-                        </Link>
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-body font-normal">
-                    {toDateString(tender.publishDate as number, dateLocale)}
-                  </TableCell>
-                  <TableCell
-                    className={cn(
-                      name === "archive" && "text-gray-400",
-                      tender.cancelled && "line-through",
-                      "text-body font-normal"
-                    )}
-                  >
-                    {toDateTimeString(
-                      tender.submissionDeadline as number,
-                      dateLocale
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          {!data.length && (
-            <div className="flex justify-center p-16 text-dwd-secondary1">
-              No results
-            </div>
-          )}
-        </TabsContent>
-      ))}
-    </>
-  );
+function matches(tender: Tender, query: string): boolean {
+  return [
+    tender.title,
+    tender.link,
+    ...(tender.documents ?? []).flatMap(doc => [doc?.title, doc?.link]),
+    ...(tender.corrections ?? []).flatMap(cor => [cor?.title, cor?.link]),
+  ].some(text => text?.toLowerCase().includes(query));
+}
+
+/** Newest (or A to Z) first; entries without the sort value always go last. */
+function compare(a: Tender, b: Tender, key: SortKey, reversed: boolean) {
+  const direction = reversed ? -1 : 1;
+  if (key === "title")
+    return direction * (a.title ?? "").localeCompare(b.title ?? "");
+  const x = validDate(a[key]);
+  const y = validDate(b[key]);
+  if (x === null || y === null)
+    return Number(x === null) - Number(y === null);
+  return direction * (y - x);
 }
 
 export default function Tenders({ active, archive }: TendersProps) {
-  const { t } = useTranslations("tenders");
-  const [selectedTab, setSelectedTab] = useState("active");
-  const [activeData, setActiveData] = useState(active);
-  const [archiveData, setArchiveData] = useState(archive);
+  const { t, locale } = useTranslations();
+  // English keeps the established en-GB format (e.g. "05 Mar 2026").
+  const dateLocale = locale === "en" ? undefined : INTL_LOCALES[locale];
 
-  const tabsData = [
-    {
-      name: "active",
-      data: activeData,
-    },
-    {
-      name: "archive",
-      data: archiveData,
-    },
-  ];
+  const [tab, setTab] = useState<"active" | "archive">("active");
+  const [query, setQuery] = useState("");
+  const [sortKey, setSortKey] = useState<SortKey>("publishDate");
+  const [reversed, setReversed] = useState(false);
+  const [limit, setLimit] = useState(PAGE_SIZE);
+
+  const results = useMemo(() => {
+    const source = tab === "active" ? active : archive;
+    const needle = query.trim().toLowerCase();
+    return source
+      .filter(tender => !needle || matches(tender, needle))
+      .sort((a, b) => compare(a, b, sortKey, reversed));
+  }, [tab, active, archive, query, sortKey, reversed]);
 
   return (
-    <section className="flex flex-col w-[87.5vw] max-w-[1680px] mx-auto">
-      <div className="flex w-full my-4">
-        <TabData
-          onValueChange={value => setSelectedTab(value)}
-          defaultValue={selectedTab}
-          className="w-full"
-        >
-          <div className="flex md:flex-row sm:justify-between w-full flex-col-reverse gap-2">
-            <TabsList className="flex">
-              <TabsTrigger className="px-8" value="active">
-                {t("active", "ACTIVE")}
-              </TabsTrigger>
-              <TabsTrigger className="px-8" value="archive">
-                {t("archive", "ARCHIVE")}
-              </TabsTrigger>
-            </TabsList>
-            <SortSearch
-              selectedTab={selectedTab}
-              active={active}
-              activeData={activeData}
-              setActiveData={setActiveData}
-              archive={archive}
-              archiveData={archiveData}
-              setArchiveData={setArchiveData}
-            />
-          </div>
-          <TabsContentContent tabsData={tabsData} />
-        </TabData>
+    <ListSection>
+      <Tabs
+        value={tab}
+        onValueChange={value => {
+          setTab(value as "active" | "archive");
+          setLimit(PAGE_SIZE);
+        }}
+      >
+        <TabsList className="h-11 border border-gray-200">
+          <TabsTrigger className="px-6" value="active">
+            {t("tenders.active", "ACTIVE")} ({active.length})
+          </TabsTrigger>
+          <TabsTrigger className="px-6" value="archive">
+            {t("tenders.archive", "ARCHIVE")} ({archive.length})
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <SearchBox
+          value={query}
+          onChange={value => {
+            setQuery(value);
+            setLimit(PAGE_SIZE);
+          }}
+        />
+        <div className="flex gap-2">
+          <select
+            value={sortKey}
+            onChange={event => setSortKey(event.target.value as SortKey)}
+            aria-label={t("listing.sortBy", "Sort by")}
+            className={cn(selectClassName, "flex-1")}
+          >
+            <option value="publishDate">
+              {t("listing.sortPublished", "Publish date")}
+            </option>
+            <option value="submissionDeadline">
+              {t("listing.sortDeadline", "Deadline")}
+            </option>
+            <option value="updatedAt">
+              {t("listing.sortUpdated", "Recently updated")}
+            </option>
+            <option value="title">{t("listing.sortTitle", "Title")}</option>
+          </select>
+          <button
+            type="button"
+            onClick={() => setReversed(value => !value)}
+            aria-pressed={reversed}
+            className={cn(selectClassName, "shrink-0")}
+          >
+            {t("listing.reverse", "Reverse order")}
+          </button>
+        </div>
       </div>
-    </section>
+
+      <NoticeList isEmpty={!results.length}>
+        {results.slice(0, limit).map((tender, index) => {
+          const published = validDate(tender.publishDate);
+          const deadline = validDate(tender.submissionDeadline);
+          return (
+            <NoticeRow
+              key={`${tender.title}-${index}`}
+              number={index + 1}
+              title={tender.title}
+              meta={
+                <>
+                  {published !== null && (
+                    <span>
+                      {t("tenders.colPublishDate", "Publish Date")}:{" "}
+                      {toDateString(published, dateLocale)}
+                    </span>
+                  )}
+                  <span className={cn(tender.cancelled && "line-through")}>
+                    {t("tenders.colDeadline", "Submission Deadline")}:{" "}
+                    <strong className="font-semibold text-gray-800">
+                      {deadline !== null
+                        ? toDateTimeString(deadline, dateLocale)
+                        : t("listing.noDeadline", "See tender document")}
+                    </strong>
+                  </span>
+                  {tender.cancelled && (
+                    <span className="rounded bg-red-50 px-2 font-semibold text-red-700">
+                      {t("listing.cancelled", "Cancelled")}
+                    </span>
+                  )}
+                </>
+              }
+              action={
+                tender.link && (
+                  <ActionLink
+                    download
+                    href={siteHref(tender.link)}
+                    label={t("tenders.colDownload", "Download")}
+                  />
+                )
+              }
+            >
+              {(!!tender.documents?.length ||
+                !!tender.corrections?.length) && (
+                <FileChips>
+                  {tender.documents?.map((doc, i) => (
+                    <FileChip
+                      key={`doc-${i}`}
+                      href={doc.link}
+                      label={doc.title}
+                    />
+                  ))}
+                  {tender.corrections?.map((correction, i) => (
+                    <FileChip
+                      key={`cor-${i}`}
+                      href={correction.link}
+                      label={correction.title}
+                      isNew={correction.isNew}
+                      tone={
+                        correction.title.toLowerCase().includes("cancel")
+                          ? "danger"
+                          : "update"
+                      }
+                    />
+                  ))}
+                </FileChips>
+              )}
+            </NoticeRow>
+          );
+        })}
+      </NoticeList>
+
+      <ShowMore
+        remaining={results.length - limit}
+        onClick={() => setLimit(value => value + PAGE_SIZE)}
+      />
+    </ListSection>
   );
 }

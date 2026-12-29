@@ -5,14 +5,12 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import navigationData from "@/data/navigation";
+import { getMenuSections, topLevelNavigation } from "@/data/nav-groups";
 import { trackEvent } from "@/lib/ga";
 import { NavigationItem } from "@/types/navigation";
 import { useKBar } from "kbar";
-import { ChevronDown, ChevronRight, Search } from "lucide-react";
-import { motion } from "motion/react";
+import { ChevronDown, Search } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import LanguageSwitcher from "./language-switcher";
 import { useTranslations } from "@/i18n/language-provider";
 
@@ -25,218 +23,104 @@ const isStaticAssetHref = (href?: string): boolean =>
         /^https?:\/\//i.test(href))
   );
 
+const NODE_CLASS = [
+  "py-3 px-2 font-medium",
+  "py-2.5 pl-6 pr-2",
+  "py-2.5 pl-10 pr-2",
+  "py-2.5 pl-14 pr-2",
+];
+
+function MobileNavNode({
+  item,
+  depth,
+  toggleMenu,
+}: {
+  item: NavigationItem;
+  depth: number;
+  toggleMenu: () => void;
+}) {
+  const { tEntry } = useTranslations();
+  const label = tEntry("nav", item.title, item.title);
+  const className = `flex w-full items-center justify-between rounded-md text-left text-primary hover:bg-secondary/50 ${NODE_CLASS[Math.min(depth, 3)]}`;
+  const track = (name: string) =>
+    trackEvent({ action: "click", category: "navigation", label: name });
+
+  if (item.items?.length) {
+    return (
+      <Collapsible className="w-full">
+        <CollapsibleTrigger
+          className={`group ${className}`}
+          onClick={() => track(`expand_menu_${item.title}`)}
+        >
+          {label}
+          <ChevronDown className="h-4 w-4 shrink-0 text-gray-500 transition-transform group-data-[state=open]:rotate-180" />
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          {item.items.map(child => (
+            <MobileNavNode
+              key={child.title}
+              item={child}
+              depth={depth + 1}
+              toggleMenu={toggleMenu}
+            />
+          ))}
+        </CollapsibleContent>
+      </Collapsible>
+    );
+  }
+
+  const onClick = () => {
+    toggleMenu();
+    track(`link_${item.title}`);
+  };
+
+  return isStaticAssetHref(item.href) ? (
+    <a
+      href={item.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      onClick={onClick}
+    >
+      {label}
+    </a>
+  ) : (
+    <Link href={item.href} className={className} onClick={onClick}>
+      {label}
+    </Link>
+  );
+}
+
 export default function MobileHeader({
   toggleMenu,
 }: {
   toggleMenu: () => void;
 }) {
-  const { t, tEntry } = useTranslations();
-  const hasChildren = (item: any) => {
-    return item.items && item.items.length > 0;
-  };
-
+  const { t } = useTranslations();
   const { query } = useKBar();
-  const [openMenu, setOpenMenu] = useState<string>("");
-  const [isMacOS, setIsMacOS] = useState(false);
-
-  useEffect(() => {
-    setIsMacOS(window.navigator.platform.toLowerCase().includes("mac"));
-  }, []);
 
   return (
     <div className="py-2 flex flex-col justify-between gap-6 px-1 sm:px-2 w-full">
       <LanguageSwitcher variant="mobile" />
-      <nav className="flex flex-col space-y-1">
-        {navigationData.map((item: NavigationItem, index) => {
-          if (hasChildren(item)) {
-            return (
-              <motion.div
-                key={`level1-${index}`}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: (index * 0.4) / navigationData.length,
-                }}
-                className="border-b border-gray-100"
-              >
-                <Collapsible className="w-full">
-                  <CollapsibleTrigger
-                    className="flex items-center justify-between w-full py-3 px-2 text-left font-medium text-primary hover:bg-secondary/50 rounded-md"
-                    onClick={() =>
-                      trackEvent({
-                        action: "click",
-                        category: "navigation",
-                        label: `expand_menu_${item.title}`,
-                      })
-                    }
-                  >
-                    {tEntry("nav", item.title, item.title)}
-                    <ChevronDown className="h-4 w-4 text-gray-500" />
-                  </CollapsibleTrigger>
-                  <CollapsibleContent className="">
-                    <div className="flex flex-col py-2">
-                      {item?.items!.map((subItem, subIndex) => {
-                        if (hasChildren(subItem)) {
-                          return (
-                            <Collapsible
-                              key={`level2-${subIndex}`}
-                              className="w-full"
-                            >
-                              <CollapsibleTrigger
-                                className="flex items-center hover:bg-secondary/50 justify-between w-full py-2 pl-6 pr-3 text-left text-primary border-l-2 hover:border-primary"
-                                onClick={() =>
-                                  trackEvent({
-                                    action: "click",
-                                    category: "navigation",
-                                    label: `expand_submenu_${subItem.title}`,
-                                  })
-                                }
-                              >
-                                {tEntry("nav", subItem.title, subItem.title)}
-                                <ChevronRight className="h-4 w-4 text-gray-500" />
-                              </CollapsibleTrigger>
-                              <CollapsibleContent className="">
-                                <div className="flex flex-col">
-                                  {subItem.items!.map(
-                                    (thirdItem, thirdIndex) =>
-                                      isStaticAssetHref(thirdItem.href) ? (
-                                        <a
-                                          key={`level3-${thirdIndex}`}
-                                          href={thirdItem.href}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="py-2 pl-12 text-primary border-l-2 hover:border-primary hover:bg-secondary/50"
-                                          onClick={() => {
-                                            toggleMenu();
-                                            trackEvent({
-                                              action: "click",
-                                              category: "navigation",
-                                              label: `link_${thirdItem.title}`,
-                                            });
-                                          }}
-                                        >
-                                          {tEntry(
-                                            "nav",
-                                            thirdItem.title,
-                                            thirdItem.title
-                                          )}
-                                        </a>
-                                      ) : (
-                                        <Link
-                                          key={`level3-${thirdIndex}`}
-                                          href={thirdItem.href}
-                                          className="py-2 pl-12 text-primary border-l-2 hover:border-primary hover:bg-secondary/50"
-                                          onClick={() => {
-                                            toggleMenu();
-                                            trackEvent({
-                                              action: "click",
-                                              category: "navigation",
-                                              label: `link_${thirdItem.title}`,
-                                            });
-                                          }}
-                                        >
-                                          {tEntry(
-                                            "nav",
-                                            thirdItem.title,
-                                            thirdItem.title
-                                          )}
-                                        </Link>
-                                      )
-                                  )}
-                                </div>
-                              </CollapsibleContent>
-                            </Collapsible>
-                          );
-                        } else if (isStaticAssetHref(subItem.href)) {
-                          return (
-                            <a
-                              key={`level2-simple-${subIndex}`}
-                              href={subItem.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="py-2 pl-6 border-l-2 hover:border-primary hover:bg-secondary/50 -left-1 text-primary"
-                              onClick={() => {
-                                toggleMenu();
-                                trackEvent({
-                                  action: "click",
-                                  category: "mobile_navigation" as any,
-                                  label: `link_${subItem.title}`,
-                                });
-                              }}
-                            >
-                              {tEntry("nav", subItem.title, subItem.title)}
-                            </a>
-                          );
-                        } else {
-                          return (
-                            <Link
-                              key={`level2-simple-${subIndex}`}
-                              href={subItem.href}
-                              className="py-2 pl-6 border-l-2 hover:border-primary hover:bg-secondary/50 -left-1 text-primary"
-                              onClick={() => {
-                                toggleMenu();
-                                trackEvent({
-                                  action: "click",
-                                  category: "mobile_navigation" as any,
-                                  label: `link_${subItem.title}`,
-                                });
-                              }}
-                            >
-                              {tEntry("nav", subItem.title, subItem.title)}
-                            </Link>
-                          );
-                        }
-                      })}
-                    </div>
-                  </CollapsibleContent>
-                </Collapsible>
-              </motion.div>
-            );
-          } else {
-            return (
-              <motion.div
-                key={`level1-simple-${index}`}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
-                className="border-b border-gray-100"
-              >
-                {isStaticAssetHref(item.href) ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center w-full py-3 px-2 text-left font-medium text-primary hover:bg-gray-50 rounded-md"
-                    onClick={() => {
-                      toggleMenu();
-                      trackEvent({
-                        action: "click",
-                        category: "mobile_navigation" as any,
-                        label: `link_${item.title}`,
-                      });
-                    }}
-                  >
-                    {tEntry("nav", item.title, item.title)}
-                  </a>
-                ) : (
-                  <Link
-                    href={item.href}
-                    className="flex items-center w-full py-3 px-2 text-left font-medium text-primary hover:bg-gray-50 rounded-md"
-                    onClick={() => {
-                      toggleMenu();
-                      trackEvent({
-                        action: "click",
-                        category: "mobile_navigation" as any,
-                        label: `link_${item.title}`,
-                      });
-                    }}
-                  >
-                    {tEntry("nav", item.title, item.title)}
-                  </Link>
-                )}
-              </motion.div>
-            );
-          }
+      <nav className="flex flex-col">
+        {topLevelNavigation.map(item => {
+          const sections = getMenuSections(item);
+          const children = sections
+            ? sections.map(section => ({
+                title: section.sectionTitle,
+                href: "#",
+                items: section.items,
+              }))
+            : item.items;
+          return (
+            <div key={item.title} className="border-b border-gray-100">
+              <MobileNavNode
+                item={{ ...item, items: children }}
+                depth={0}
+                toggleMenu={toggleMenu}
+              />
+            </div>
+          );
         })}
       </nav>
 

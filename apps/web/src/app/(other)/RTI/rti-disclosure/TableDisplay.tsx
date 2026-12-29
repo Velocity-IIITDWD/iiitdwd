@@ -103,10 +103,10 @@ export function TableDisplay({ data }: TableDisplayProps) {
   };
 
   return (
-    <div className="overflow-x-auto rounded-lg shadow-md border border-gray-200">
-      <table className="min-w-full bg-white">
+    <div className="overflow-hidden rounded-lg border border-gray-200 shadow-md [overflow-wrap:anywhere]">
+      <table className="w-full bg-white max-lg:block max-lg:[&_tbody]:block max-lg:[&_td]:block max-lg:[&_td]:border-l-0 max-lg:[&_td]:px-4 max-lg:[&_td]:py-2 max-lg:[&_td:empty]:hidden max-lg:[&_tr]:block">
         {/* Table Header */}
-        <thead className="bg-gray-50">
+        <thead className="bg-gray-50 max-lg:hidden">
           <tr>
             <th
               scope="col"
@@ -147,7 +147,7 @@ export function TableDisplay({ data }: TableDisplayProps) {
                   key={`${rowIndex}-${detailIndex}`}
                   className="hover:bg-gray-50"
                 >
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 align-top">
+                  <td className="px-6 py-4 text-sm font-medium text-gray-900 align-top">
                     {detailIndex === 0 ? renderTextWithBreaks(row.sNo) : ""}
                   </td>
                   <td className="px-6 py-4 whitespace-normal text-sm text-gray-700 align-top border-l border-gray-200">
@@ -158,6 +158,12 @@ export function TableDisplay({ data }: TableDisplayProps) {
                       className={`px-6 py-4 whitespace-normal text-sm text-gray-700 border-l border-gray-200 ${detail.rowSpan ? 'align-middle text-left' : 'align-top'}`}
                       rowSpan={detail.rowSpan}
                     >
+                      {!!detail.rowSpan && detail.rowSpan > 1 && (
+                        <p className="mb-1 font-semibold text-gray-900 lg:hidden">
+                          Applies to this and the next {detail.rowSpan - 1}{" "}
+                          point(s):
+                        </p>
+                      )}
                       {typeof detail.remark === "string" ? (
                         renderTextWithBreaks(detail.remark)
                       ) : "imageURL" in detail.remark ? (
